@@ -1,0 +1,22 @@
+Asset Return Process
+Purpose:
+To ensure all company-owned assets are returned in proper condition when an employee resigns, transfers, or no longer requires the asset.
+
+Scope:
+This procedure applies to all employees who currently possess company assets.
+
+Procedure:
+1. Employee notifies IT/Admin of the intent to return an asset or submits the return request during exit formalities.
+2. IT/Admin verifies the asset details against the Asset Register.
+3. Employee returns the asset along with accessories (charger, bag, tools, etc.).
+4. IT/Admin inspects the physical condition and checks for any damage or missing items.
+5. If satisfactory, IT/Admin signs the Asset Return Acknowledgement.
+6. Asset status is updated in the Asset Register and moved back to inventory.
+7. Any damages or missing parts are reported to HR/Finance for further action.
+
+Records:
+-Asset Return Form
+-Asset Inspection Checklist
+-Asset Return Acknowledgement
+-Updated Asset Register Entry
+-Damage/Missing Report (if applicable)

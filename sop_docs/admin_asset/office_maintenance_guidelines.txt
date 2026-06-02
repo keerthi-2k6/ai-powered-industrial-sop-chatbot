@@ -1,0 +1,20 @@
+Office Maintenance Guidelines
+Purpose:
+To provide clear guidelines for maintaining office facilities, ensuring a safe, clean, and functional working environment.
+
+Scope:
+This procedure applies to Admin staff, facility management teams, and all employees using office premises.
+
+Procedure:
+1. Admin schedules routine cleaning and maintenance activities with the housekeeping team.
+2. Employees report maintenance issues (electrical, plumbing, furniture, AC, etc.) using the Maintenance Request Form.
+3. Admin logs, prioritizes, and assigns maintenance tasks to the appropriate vendor or in-house technician.
+4. Maintenance personnel perform repairs or servicing as required.
+5. Admin verifies completion and updates the Maintenance Log.
+6. For recurring or major issues, Admin escalates to management for approval of additional work or vendor support.
+
+Records:
+-Maintenance Request Form
+-Maintenance Activity Log
+-Vendor Service Report
+-Issue Resolution Entry

@@ -1,0 +1,19 @@
+Email and Internet Usage Policy
+Purpose:
+To define acceptable usage of company email, internet, and communication systems to ensure security and productivity.
+
+Scope:
+This policy applies to all employees and authorized users accessing company-provided communication tools.
+
+Procedure:
+1. Company email must be used only for official communication.
+2. Employees must not share passwords or forward confidential information.
+3. Internet access must be used responsibly and not for prohibited websites.
+4. Suspicious emails or phishing attempts must be reported to IT immediately.
+5. IT monitors email and internet logs for policy compliance.
+6. Violations may result in disciplinary action.
+
+Records:
+- Email Usage Logs
+- Internet Activity Logs
+- Incident Reports

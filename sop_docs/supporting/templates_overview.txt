@@ -1,0 +1,18 @@
+Templates Overview
+Purpose:
+To maintain standard templates for documents, letters, reports, and internal communication.
+
+Scope:
+Applicable to all departments that prepare recurring documents.
+
+Procedure:
+1. Department heads prepare templates for common documents.
+2. Templates are standardized for formatting, tone, and structure.
+3. Template updates require management approval.
+4. Employees must use the latest approved templates for documentation.
+5. Old templates are archived.
+
+Records:
+- Approved Templates List
+- Template Revision History
+- Archive of Old Templates

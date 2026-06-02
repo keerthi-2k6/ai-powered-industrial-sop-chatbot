@@ -1,0 +1,20 @@
+IT Access Request Process
+Purpose:
+To define the process for requesting and granting IT system access to employees based on job requirements.
+
+Scope:
+This SOP applies to all employees, interns, and consultants requiring access to company systems, applications, or tools.
+
+Procedure:
+1. Employee submits an IT Access Request Form specifying required tools or systems.
+2. Reporting Manager reviews and approves based on role requirement.
+3. IT verifies access level and assigns correct permissions.
+4. Employee acknowledges receipt of access credentials.
+5. IT logs all granted access in the Access Register.
+6. Access is reviewed periodically and revoked when no longer required.
+
+Records:
+- IT Access Request Form
+- Manager Approval Record
+- Access Credential Log
+- Access Register Updates

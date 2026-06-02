@@ -1,0 +1,18 @@
+Checklists Overview
+Purpose:
+To provide a consolidated overview of all checklists used across departments for standardizing operations.
+
+Scope:
+Applies to HR, Admin, IT, Finance, and Safety teams that rely on checklists for daily activities.
+
+Procedure:
+1. Departments prepare checklists for routine tasks (onboarding, asset checks, safety checks, etc.).
+2. Checklists are reviewed quarterly for updates.
+3. Old versions are archived and replaced with updated versions.
+4. Teams must use the latest approved checklist for operations.
+5. Completed checklists are submitted to the respective department head for record-keeping.
+
+Records:
+- Department-wise Checklists
+- Version Control Log
+- Approval and Review Records

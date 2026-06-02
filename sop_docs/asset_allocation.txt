@@ -1,0 +1,23 @@
+Asset Allocation Process
+Purpose:
+To ensure company-owned assets are allocated to employees in a controlled, traceable, and policy-compliant manner, enabling them to perform their duties efficiently.
+
+Scope:
+This process applies to all employees who are assigned company assets such as laptops, desktops, accessories, ID cards, software licenses, mobile devices, and specialized equipment.
+
+Procedure:
+1. Employee submits an Asset Allocation Request through the designated portal or form.
+2. Reporting Manager reviews the business need and provides approval.
+3. IT/Admin checks asset availability, specifications, and operational condition in the Asset Inventory.
+4. Asset is configured, tagged, and prepared for handover as per company standards.
+5. During handover, the employee verifies asset details and signs the Asset Handover Form.
+6. IT/Admin updates the Asset Register with the asset tag, employee name, department, issued date, and purpose.
+7. Employee receives onboarding instructions and usage guidelines for the assigned asset.
+8. Any issues or defects must be reported to IT within 24 hours of receiving the asset.
+
+Records:
+- Asset Allocation Request
+- Manager Approval Record
+- Asset Handover Form
+- Updated Asset Register
+- Asset Tagging and Configuration Logs

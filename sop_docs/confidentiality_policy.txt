@@ -1,0 +1,21 @@
+Confidentiality Policy
+Purpose:
+To protect the organization’s confidential, proprietary, and sensitive information from unauthorized access, disclosure, or misuse.
+
+Scope:
+Applies to all employees, contractors, vendors, partners, and stakeholders with access to confidential information, including digital and physical data.
+
+Procedure:
+1. Employees must handle confidential information responsibly and avoid sharing it with unauthorized personnel.
+2. Confidential documents must be stored in secure locations (password-protected drives, encrypted devices, locked cabinets).
+3. Email, cloud storage, and messaging tools must be used in accordance with company data security standards.
+4. Sharing confidential information externally requires written approval from Management or Legal.
+5. Any suspected or actual data breach must be reported immediately to IT Security and HR.
+6. IT/HR investigates the breach and implements corrective measures.
+
+Records:
+- Confidentiality Agreement/NDA
+- Data Access Logs
+- Breach Incident Report
+- Investigation and Root Cause Analysis
+- Security Remediation Records

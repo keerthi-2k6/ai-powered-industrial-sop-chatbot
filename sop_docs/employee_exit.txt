@@ -1,0 +1,24 @@
+Employee Exit Process
+Purpose:
+To ensure a structured, compliant, and smooth offboarding process for employees separating from the organization.
+
+Scope:
+Applicable to resignations, terminations, contract completions, retirements, or internal transfers.
+
+Procedure:
+1. Employee submits a resignation notice through email or HRMS.
+2. Reporting Manager reviews and confirms the Last Working Day (LWD).
+3. HR initiates exit formalities, including documentation, experience letters, and F&F processing.
+4. Knowledge transfer (KT) is executed between employee and designated team members.
+5. IT/Admin collects all company-issued assets and revokes system access.
+6. HR conducts an exit interview to gather feedback.
+7. Finance processes final settlement and sends payment details to the employee.
+8. HR issues relieving letter and other exit documents.
+
+Records:
+- Resignation Letter/Termination Notice
+- Exit Checklist
+- Asset Return Records
+- Exit Interview Report
+- Full and Final Settlement Sheet
+- Relieving and Experience Letters

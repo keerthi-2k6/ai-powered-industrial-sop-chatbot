@@ -1,0 +1,22 @@
+Purchase Request Process
+Purpose:
+To standardize the process for initiating and approving purchase requirements.
+
+Scope:
+Applies to Admin, IT, Finance, and all teams requesting purchases.
+
+Procedure:
+1. Employee submits a Purchase Request Form with justification.
+2. Manager reviews and approves the request.
+3. Procurement team collects quotations from vendors.
+4. Finance verifies budget and approves purchase.
+5. Purchase order is created and item delivered.
+6. Delivery is verified and recorded.
+
+Records:
+- Purchase Request Form
+- Vendor Quotations
+- Finance Approval Note
+- Purchase Order
+- Delivery Acknowledgment
+- Inventory Update Record

@@ -1,0 +1,20 @@
+Travel Request Process
+Purpose:
+To define the procedure for requesting and approving business travel.
+
+Scope:
+Applies to employees required to travel for official business purposes.
+
+Procedure:
+1. Employee submits a Travel Request with travel details and purpose.
+2. Manager approves based on necessity and budget.
+3. Admin arranges travel tickets, accommodation, and itinerary.
+4. Employee completes the trip and submits travel expenses.
+5. Finance verifies and processes reimbursements.
+
+Records:
+- Travel Request Form
+- Manager Approval
+- Booking Confirmations
+- Travel Expense Claim
+- Reimbursement Records

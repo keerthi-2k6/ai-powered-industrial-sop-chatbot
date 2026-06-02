@@ -1,0 +1,18 @@
+Leave Application Process
+Purpose:
+To define the process for requesting and approving employee leaves.
+
+Scope:
+This SOP applies to all employees requiring planned or unplanned leave.
+
+Procedure:
+1. Employee submits a Leave Application through the system or email.
+2. Reporting Manager reviews and approves/rejects the request.
+3. HR updates attendance and leave balance.
+4. For long or emergency leave, supporting documents may be required.
+5. HR communicates any discrepancies back to the employee.
+
+Records:
+- Leave Application
+- Manager Approval Record
+- Leave Balance Update

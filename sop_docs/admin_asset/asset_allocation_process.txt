@@ -1,0 +1,20 @@
+Purpose:
+To outline the standardized method for requesting, approving, and allocating company-owned assets such as laptops, tools, and equipment to employees.
+
+Scope:
+This procedure applies to all employees who require company assets to carry out their job responsibilities.
+
+Procedure:
+1. Employee submits an Asset Request Form through the designated portal or via email to the Admin/IT department.
+2. Reporting Manager reviews the request and approves it based on job requirement and role necessity.
+3. IT/Admin checks inventory to confirm asset availability.
+4. The approved asset is prepared, tagged, and issued to the employee.
+5. Employee signs the Asset Handover Form acknowledging receipt and responsibility.
+6. IT/Admin updates the Asset Register with allocation details and stores documentation.
+
+Records:
+-Asset Request Form
+-Manager Approval Record
+-Asset Inventory Log
+-Asset Handover Form
+-Asset Register Update Entry

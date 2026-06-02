@@ -1,0 +1,19 @@
+Data Security Guidelines
+Purpose:
+To outline the mandatory data protection practices that ensure confidentiality, integrity, and availability of company data.
+
+Scope:
+This guideline applies to all employees, contractors, and third-party users who access company systems or data.
+
+Procedure:
+1. Employees must use company-approved devices and networks for accessing sensitive data.
+2. All confidential data must be stored only in authorized systems and not on personal devices.
+3. Strong passwords and MFA must be used for all critical systems.
+4. Unauthorized sharing, copying, or transferring of data is strictly prohibited.
+5. Any suspected data breach must be immediately reported to IT.
+6. IT conducts periodic audits and enforces compliance.
+
+Records:
+- Data Access Logs
+- Security Audit Reports
+- Incident/Breach Reports

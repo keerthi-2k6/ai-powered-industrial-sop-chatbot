@@ -1,0 +1,22 @@
+Employee Exit Process
+Purpose:
+To define the standardized process for managing employee resignations, terminations, and final separation from the company.
+
+Scope:
+This process applies to all employees exiting the organization.
+
+Procedure:
+1. Employee submits a formal resignation letter or receives separation notice.
+2. HR schedules an exit meeting and informs relevant departments.
+3. Manager provides handover instructions and verifies completion.
+4. IT/Admin collects company assets following the Asset Return Process.
+5. HR conducts exit interview and prepares final settlement.
+6. Finance processes final dues and issues relieving documents.
+7. HR updates employee records and closes the employee file.
+
+Records:
+- Resignation Letter/Separation Notice
+- Handover Checklist
+- Exit Interview Form
+- Asset Return Acknowledgement
+- Full and Final Settlement Sheet

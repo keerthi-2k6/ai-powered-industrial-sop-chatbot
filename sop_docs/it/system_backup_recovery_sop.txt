@@ -1,0 +1,20 @@
+System Backup and Recovery SOP
+Purpose:
+To outline the procedures for regular system backups and recovery to ensure business continuity.
+
+Scope:
+This SOP applies to IT teams responsible for system maintenance, backup, and restoration processes.
+
+Procedure:
+1. IT schedules regular backups for critical systems and databases.
+2. Backup files are encrypted and stored in secure on-premise or cloud locations.
+3. Backup integrity is tested periodically.
+4. In case of system failure, IT initiates recovery based on priority.
+5. Recovery steps are documented and validated.
+6. Any backup or recovery issues must be escalated to IT management.
+
+Records:
+- Backup Schedule Logs
+- Backup Integrity Reports
+- Recovery Logs
+- Incident Reports

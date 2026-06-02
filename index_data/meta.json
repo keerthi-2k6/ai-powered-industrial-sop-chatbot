@@ -1,0 +1,891 @@
+{
+  "texts": [
+    "import os from docx import Document def docx_to_text(file_path): \"\"\"Convert a single DOCX file to plain text.\"\"\" doc = Document(file_path) full_text = [] for para in doc.paragraphs: text = para.text.strip() if text: full_text.append(text) return \"\\n\".join(full_text) def process_all_docx(root_folder, output_folder, log_file): \"\"\"Find all DOCX files and save as text while preserving folder structure.\"\"\" errors = [] for foldername, subfolders, filenames in os.walk(root_folder): for filename in filenames: if filename.lower().endswith(\".docx\"): docx_path = os.path.join(foldername, filename) print(f\"Processing: {docx_path}\") try: # Convert DOCX → text text = docx_to_text(docx_path) # Keep same relative folder structure rel_path = os.path.relpath(foldername, root_folder) target_folder = os.path.join(output_folder, rel_path) os.makedirs(target_folder, exist_ok=True) # Save text file base_name = os.path.splitext(filename)[0] output_path = os.path.join(target_folder, base_name + \".txt\") with open(output_path, \"w\", encoding=\"utf-8\") as f: f.write(text) except Exception as e: print(f\"❌ Error processing {docx_path}: {e}\") errors.append(f\"{docx_path} --> {e}\") # Save error log if errors: with open(log_file, \"w\", encoding=\"utf-8\") as log: log.write(\"\\n\".join(errors)) print(f\"\\n⚠ Some files had errors. See: {log_file}\") else: print(\"\\n✅ All files processed successfully.\") # ------------------ CONFIGURATION ------------------ root_folder = r\"C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\" # Where DOCX files are output_folder = r\"C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\output_docs\" # Where TXT files will go log_file = r\"C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\error_log.txt\" # Error log path process_all_docx(root_folder, output_folder, log_file) print(\"✅ Conversion complete!\")",
+    "from sentence_transformers import SentenceTransformer model = SentenceTransformer('all-MiniLM-L6-v2')",
+    "C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$avel Booking.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$avel Booking.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$cility Maintenance Request.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$cility Maintenance Request.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$fice Access.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$fice Access.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$ourier.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$ourier.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$sitor Management Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\ADmin\\~$sitor Management Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$BCP.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$BCP.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$isis Communication Protocol.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$isis Communication Protocol.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$saster Recovery.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$saster Recovery.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$siness Continuity Plan.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$siness Continuity Plan.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$ternate Workspace Activation.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Business diaster\\~$ternate Workspace Activation.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$edback Collection.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$edback Collection.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$mplint escalation process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$mplint escalation process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$owledge Base Management.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$owledge Base Management.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$rvice Level Agreement.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$rvice Level Agreement.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$stomer Query Handlin.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Customer\\~$stomer Query Handlin.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$dget Planning.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$dget Planning.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$nthly Payroll Processing.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$nthly Payroll Processing.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$ployee Reimbursement Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$ployee Reimbursement Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$tty Cash Disbursement.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$tty Cash Disbursement.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$voice Processing.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Finance\\~$voice Processing.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ave Application Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ave Application Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ployee Exit Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ployee Exit Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ployee Grievance Handling.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ployee Grievance Handling.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ployee Onboarding Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$ployee Onboarding Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$tendance Regularization.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Hr\\~$tendance Regularization.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$mpany-Wide Announcements.text.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$mpany-Wide Announcements.text.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$ployee Feedback Surveys.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$ployee Feedback Surveys.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$ternalnewsletter.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$ternalnewsletter.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$wnhall Event Communication.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\intercmmunication\\~$wnhall Event Communication.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ Asset Allocation.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ Asset Allocation.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ail ID Creation Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ail ID Creation Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ftware Installation Request.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ftware Installation Request.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ssword Reset Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$ssword Reset Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$stem Access Termination.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$stem Access Termination.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$ainer Empanelment.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$ainer Empanelment.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Needs Identification.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Needs Identification.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Program Execution.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Program",
+    "--> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\IT\\~$stem Access Termination.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$ainer Empanelment.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$ainer Empanelment.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Needs Identification.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Needs Identification.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Program Execution.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$aining Program Execution.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$boarding Training for New Joiners.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$boarding Training for New Joiners.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$E.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\learning and develpment\\~$E.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$ Protection.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$ Protection.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$gal Notice Handling.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$gal Notice Handling.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$gal Risk Assessment.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$gal Risk Assessment.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$ntract Review.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$ntract Review.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$tigation Management.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Legal\\~$tigation Management.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$ad Generation via Digital Channels.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$ad Generation via Digital Channels.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$and Asset Governance.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$and Asset Governance.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$cial Media Content Management.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$cial Media Content Management.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$Event.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$Event.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$mpaign Planning.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Marketing\\~$mpaign Planning.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$A Tracking.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$A Tracking.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ift Handover.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ift Handover.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ily Task Scheduling & Monitoring.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ily Task Scheduling & Monitoring.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ocess Documentation.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ocess Documentation.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ocess Escalation Matrix.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\operations\\~$ocess Escalation Matrix.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$nal Settlement (F&F).docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$nal Settlement (F&F).docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$nthly Payroll Processing.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$nthly Payroll Processing.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$yroll Compliance & Statutory Filing.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$yroll Compliance & Statutory Filing.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$yroll Query Management.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Payroll\\~$yroll Query Management.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$ergency Procurement.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$ergency Procurement.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$ndor Registration.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$ndor Registration.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$nual Vendor Evaluation.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$nual Vendor Evaluation.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$ods Receipt.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$ods Receipt.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$rchase Requisition to Purchase Order Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Procurement\\~$rchase Requisition to Purchase Order Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Audit Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Audit Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Policy Review.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Policy Review.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Scorecard Publishing.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Scorecard Publishing.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$libration Sessions.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$libration Sessions.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ror Categorization.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ror Categorization.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$b Requisition Approval.docx --> Package not found at",
+    "Audit Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Policy Review.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Policy Review.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Scorecard Publishing.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ality Scorecard Publishing.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$libration Sessions.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$libration Sessions.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ror Categorization.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Quality\\~$ror Categorization.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$b Requisition Approval.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$b Requisition Approval.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$cruitment MIS & Reporting.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$cruitment MIS & Reporting.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$fer Rollout & Acceptance.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$fer Rollout & Acceptance.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$ndidate Sourcing & Screening.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$ndidate Sourcing & Screening.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$terview Coordination.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Recuitment\\~$terview Coordination.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$gulatory Compliance Monitoring.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$gulatory Compliance Monitoring.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$istleblower Policy Implementation.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$istleblower Policy Implementation.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$licy Awareness.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$licy Awareness.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$sk Identification.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$sk Identification.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$ternal Audit Process.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Risk\\~$ternal Audit Process.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$cident Reporting.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$cident Reporting.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$ergency Evacuation Procedure.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$ergency Evacuation Procedure.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$ployee Entry.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$ployee Entry.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$sitor Management.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$sitor Management.docx' C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$TV Monitoring.docx --> Package not found at 'C:\\Users\\ramya\\OneDrive\\Desktop\\sop\\input_docs\\Security\\~$TV Monitoring.docx'",
+    "import os import docx import nltk import numpy as np from sklearn.feature_extraction.text import TfidfVectorizer from sklearn.metrics.pairwise import cosine_similarity # NLTK downloads nltk.download(\"stopwords\") nltk.download(\"punkt\") nltk.download(\"punkt_tab\") from nltk.corpus import stopwords from nltk.tokenize import word_tokenize STOPWORDS = set(stopwords.words(\"english\")) # Load documents (including subfolders) def load_sop_documents(folder_path): documents = [] file_paths = [] for root, _, files in os.walk(folder_path): for file in files: if file.lower().endswith(\".docx\"): path = os.path.join(root, file) try: doc = docx.Document(path) text = \"\\n\".join([para.text for para in doc.paragraphs]) documents.append(text) file_paths.append(path) except Exception as e: print(f\"Error loading {file}: {e}\") return documents, file_paths # Preprocessing function def preprocess(text): tokens = word_tokenize(text.lower()) tokens = [t for t in tokens if t.isalpha() and t not in STOPWORDS] return \" \".join(tokens) # Highlight matching lines def extract_matching_lines(original_text, query, max_lines=3): lines = original_text.split(\"\\n\") query_words = query.lower().split() matches = [] for line in lines: if any(q in line.lower() for q in query_words): # highlight match words highlighted = line for q in query_words: highlighted = highlighted.replace( q, f\"\\033[93m{q}\\033[0m\" ) # Yellow highlight in terminal matches.append(highlighted) if len(matches) >= max_lines: break return \"\\n\".join(matches) if matches else \"No matching lines found.\" # Main search folder_path = \"./input_docs\" # Change to your folder docs, paths = load_sop_documents(folder_path) print(f\"✅ Loaded {len(docs)} SOP documents.\") processed_docs = [preprocess(doc) for doc in docs] vectorizer = TfidfVectorizer() tfidf_matrix = vectorizer.fit_transform(processed_docs) while True: query = input(\"🔍 Enter your question (or type 'exit' to quit): \") if query.lower() == \"exit\": break processed_query = preprocess(query) query_vec = vectorizer.transform([processed_query]) similarities = cosine_similarity(query_vec, tfidf_matrix).flatten() top_indices = similarities.argsort()[-3:][::-1] print(f\"\\n🔍 Question: {query}\\n\") for idx in top_indices: print(f\"📄 File: {os.path.basename(paths[idx])}\") print(f\"📊 Similarity: {similarities[idx]:.4f}\") snippet = extract_matching_lines(docs[idx], query) print(f\"📝 Match:\\n{snippet}\\n\") print(\"-\" * 60)",
+    "{ \"python-envs.defaultEnvManager\": \"ms-python.python:system\", \"python-envs.pythonProjects\": [] }",
+    "Courier & Dispatch Management 🔹 Purpose: To track and manage all inbound and outbound courier activity. 🔹 Scope: Applicable to courier shipments across branches/vendors/clients. 🔹 Responsibility: Admin: Dispatch & receipt Front Office: Physical handling Employees: Raise requests 🔹 Procedure: Employee submits courier request to Admin. Admin prepares label, logs details, and hands over to courier partner. Tracking ID shared with employee. For incoming courier, Front Office logs package and notifies recipient. Courier register updated daily. 🔹 Records to Maintain: Courier register (inbound/outbound) Delivery proofs Vendor invoice",
+    "Facility Maintenance Request 🔹 Purpose: To ensure timely repair and maintenance of office infrastructure. 🔹 Scope: Applicable to all company facilities – air conditioning, plumbing, electrical, furniture. 🔹 Responsibility: Employee: Raise request Admin: Assign technician/vendor Maintenance Team: Execution & closure 🔹 Procedure: Employee raises a facility issue via email/helpdesk. Admin logs complaint and assigns it to internal team/vendor. Issue inspected within 24 hours. Technician performs maintenance. Admin verifies job completion and closes the request. Feedback collected from requester. 🔹 Records to Maintain: Complaint register Work completion slip Vendor invoice (if applicable) ─────────────────────",
+    "Office Access & ID Card Issuance 🔹 Purpose: To control secure access to company premises and provide ID cards to employees. 🔹 Scope: Applicable to all full-time, part-time, and contract staff. 🔹 Responsibility: HR: Request for ID card Admin: ID card generation, Access control Security: Physical handover and entry validation 🔹 Procedure: HR shares new employee details with Admin. Admin team captures photo & prints ID card. Access zones assigned as per employee role (e.g., Floor 3, Lab). ID card activated and handed to employee on Day 1. Security team logs the handover. For lost cards, replacement request and fine applicable. 🔹 Records to Maintain: ID issuance register Access permission log Lost ID card report",
+    "Travel Booking & Reimbursement 🔹 Purpose: To manage employee business travel bookings and post-travel claims. 🔹 Scope: Applicable to all employees eligible for official travel. 🔹 Responsibility: Employee: Request travel Admin: Bookings Finance: Reimbursement 🔹 Procedure: Employee raises travel request with purpose, dates, locations. Manager approves request. Admin books flights/hotels and shares itinerary. After travel, employee submits bills with travel claim form. Admin verifies receipts and travel log. Forwarded to Finance for reimbursement. 🔹 Records to Maintain: Travel request forms Booking confirmation copies Approved claim documents",
+    "Visitor Management Process 🔹 Purpose: To regulate and track all visitors entering the company premises. 🔹 Scope: Applicable to guests, vendors, clients, and other external visitors. 🔹 Responsibility: Security: Gate pass & ID check Admin: Coordination Host Employee: Acknowledgement 🔹 Procedure: Visitor reports to security → shares name, ID proof, and purpose. Security logs details in Visitor Register. Host employee is informed for approval. Visitor issued gate pass and guided to waiting area. On exit, gate pass collected and visit time recorded. Daily report maintained by Admin. 🔹 Records to Maintain: Visitor Register Gate Pass Copies Daily Visitor Log",
+    "Alternate Workspace Activation 🔹 Purpose: To enable employees to work from backup location or home during office unavailability. 🔹 Scope: All employees in affected location. 🔹 Responsibility: Admin: Setup alternate office IT: Provide access HR: Employee check-in 🔹 Procedure: Emergency declared by Management. Admin activates alternate office or WFH setup. IT team ensures laptop, VPN, access tools ready. Employees informed & attendance monitored. Normal operations resumed after green signal. 🔹 Records to Maintain: Activation Log Employee Status Sheet VPN Access Logs",
+    "BCP & DR Testing 🔹 Purpose: To validate readiness of continuity and recovery plans. 🔹 Scope: IT systems, emergency communication, alternate office setup. 🔹 Responsibility: BCP Lead: Plan and execute tests Department SPOCs: Participate Audit Team: Observe and report 🔹 Procedure: Annual test calendar created. Mock drill planned with scenario. Participants informed and roles assigned. Execution monitored and documented. Gaps identified → corrective actions initiated. 🔹 Records to Maintain: Test Plan Execution Report Gap/Improvement Report ─────────────────────────",
+    "Business Continuity Plan (BCP) Development 🔹 Purpose: To prepare a plan ensuring critical business operations continue during disruptions. 🔹 Scope: All critical functions: IT, Finance, HR, Operations, etc. 🔹 Responsibility: BCP Coordinator: Plan drafting Department Heads: Provide input Management: Approve final BCP 🔹 Procedure: Identify business-critical processes. Define RTO (Recovery Time Objective) and RPO (Recovery Point Objective). Document dependencies, contacts, alternate site access. Create department-wise continuity steps. Get approval and circulate to all key stakeholders. 🔹 Records to Maintain: Departmental BCPs RTO/RPO Sheets BCP Approval Logs ─────────────────────────────",
+    "Crisis Communication Protocol 🔹 Purpose: To communicate effectively with stakeholders during business disruption. 🔹 Scope: Employees, clients, vendors, partners. 🔹 Responsibility: Crisis Communication Officer: Send alerts HR: Employee updates Client Partner: Customer messages 🔹 Procedure: Templates created for common scenarios (data breach, natural disaster, etc.). Message reviewed and approved by BCP Head. Sent via email, SMS, Teams, or internal portal. Daily update shared during crisis period. Final message sent after recovery. 🔹 Records to Maintain: Alert Logs Message Templates Communication Timeline ────────────────────",
+    "Disaster Recovery (DR) Plan Execution 🔹 Purpose: To restore IT systems and services during/after a disaster. 🔹 Scope: All critical IT infrastructure and data systems. 🔹 Responsibility: IT DR Team: Restore systems BCP Team: Communicate status Department SPOCs: Confirm restoration 🔹 Procedure: Disaster declared by BCP Head. IT triggers DR plan: initiate backup servers, data restore. Alternate communication systems activated. Users informed with timelines. Post-recovery review conducted. 🔹 Records to Maintain: DR Logs Backup Recovery Sheets Incident Summary ────────────────────────",
+    "Complaint Escalation Process 🔹 Purpose: To manage customer complaints through a structured escalation process. 🔹 Scope: All critical and unresolved customer issues. 🔹 Responsibility: Support Executive: Escalate properly Team Lead: Investigate Manager: Resolve or compensate if needed 🔹 Procedure: Complaint marked as \"Critical\" in CRM. Auto-escalation to Team Lead triggered. Root cause analysis done within 24 hours. Action taken and communicated to the customer. Issue logged in complaint register for monthly review. 🔹 Records to Maintain: Complaint Log RCA Sheet Customer Acknowledgment",
+    "Customer Query Handling 🔹 Purpose: To ensure prompt and accurate resolution of customer queries through email, phone, or chat. 🔹 Scope: All customer communication channels. 🔹 Responsibility: Customer Support Executives: Handle and log queries Team Lead: Escalation resolution CRM Admin: Tool maintenance 🔹 Procedure: Customer sends query via email/chat/phone. Query logged into CRM (Zendesk, Freshdesk, etc.). Support team responds within SLA (e.g., 4 hours). If unresolved, escalated to senior support. Once resolved, ticket closed and feedback requested. 🔹 Records to Maintain: Query Ticket Resolution Summary SLA Report",
+    "Feedback Collection & Analysis 🔹 Purpose: To gather and analyze customer feedback for service improvement. 🔹 Scope: All post-resolution interactions. 🔹 Responsibility: Customer Support Team: Collect feedback Quality Analyst: Review and report Management: Take action 🔹 Procedure: Feedback link sent post ticket closure. Responses collected and auto-tagged (positive, neutral, negative). Weekly report prepared with key highlights. Action plan created for low-rated cases. Follow-up email sent to dissatisfied customers. 🔹 Records to Maintain: Feedback Reports Action Tracker Follow-up Logs ────────────────────────────",
+    "Knowledge Base Management 🔹 Purpose: To maintain an updated self-service help portal for customers. 🔹 Scope: FAQs, Troubleshooting, Product Guides 🔹 Responsibility: Support Team: Draft articles QA Lead: Review & approve Web Admin: Publish 🔹 Procedure: Common queries identified from CRM tickets. Articles written with step-by-step solutions. Reviewed by QA and edited for clarity. Uploaded to help portal with tags and search keywords. Monthly content review and update schedule maintained. 🔹 Records to Maintain: KB Article Log Review Comments Monthly Update Report ───────────────────────────",
+    "Service Level Agreement (SLA) Monitoring 🔹 Purpose: To ensure that customer tickets are resolved within defined timeframes. 🔹 Scope: All support tickets raised. 🔹 Responsibility: CRM Tool: Track response and resolution times Support Leads: Monitor SLA breaches Management: Review monthly performance 🔹 Procedure: SLA defined for each priority (e.g., P1 = 2 hours, P2 = 4 hours). Tickets tagged and tracked in real time. SLA breach alerts sent to leads. Root cause reviewed for delays. Weekly SLA compliance report generated. 🔹 Records to Maintain: SLA Dashboard Breach Report RCA Summary",
+    "Budget Planning & Forecasting 🔹 Purpose: To plan, review, and finalize departmental budgets annually. 🔹 Scope: Applicable to all cost centers and departments. 🔹 Responsibility: Department Heads: Submit requirements Finance: Review, consolidate, approve 🔹 Procedure: Each department submits budget forecast with justification. Finance team analyzes previous spend vs projection. Review meetings with senior management. Final budget locked and published. Quarterly reviews done to compare actual vs budget. 🔹 Records to Maintain: Department budget sheets Final approved budget Quarterly review notes",
+    "Employee Reimbursement Process 🔹 Purpose: To reimburse employees for approved business expenses. 🔹 Scope: Applicable to travel, food, lodging, and approved out-of-pocket expenses. 🔹 Responsibility: Employee: Submit claim Manager: Approve Finance: Verify & reimburse 🔹 Procedure: Employee submits expense claim with receipts and approval mail. Manager reviews and signs off. Finance verifies documents and cross-checks policy limits. If valid → Amount credited in payroll or direct bank transfer. Reimbursement slip generated. 🔹 Records to Maintain: Claim form with bills Approval trail Payment records",
+    "Invoice Processing & Payment Cycle 🔹 Purpose: To define the standard process for receiving, validating, and clearing vendor invoices. 🔹 Scope: All vendor payments handled through Finance. 🔹 Responsibility: Vendor: Submit invoice Procurement: PO matching Finance: Validation & payment 🔹 Procedure: Vendor submits invoice referencing Purchase Order (PO). Procurement verifies goods/services delivered. Finance matches invoice with PO and GRN (3-way match). If verified → Payment processed as per terms (e.g., 30 days). Payment made via bank transfer/cheque. Confirmation sent to vendor with transaction details. 🔹 Records to Maintain: Invoice copy Payment voucher GRN/PO references",
+    "Monthly Payroll Processing 🔹 Purpose: To process accurate and timely salary payments to all employees. 🔹 Scope: All full-time and contract employees. 🔹 Responsibility: HR: Attendance & joining data Finance: Payroll run & disbursement 🔹 Procedure: HR shares attendance, new joiner, and separation data. Finance prepares salary sheet including deductions, bonuses, taxes. Payroll draft reviewed by HR & Finance. Final payroll authorized by CFO. Salaries credited to employee accounts via bank. Payslips shared via portal/email. 🔹 Records to Maintain: Salary register Bank transfer sheet Tax deduction summary ─────────────────────────────",
+    "Petty Cash Disbursement 🔹 Purpose: To handle small cash expenses under a defined limit. 🔹 Scope: For urgent low-value spends like stationery, courier, snacks, etc. 🔹 Responsibility: Admin/Employee: Request petty cash Finance: Issue & record 🔹 Procedure: Employee fills petty cash voucher with purpose and amount. Approved by Department Head. Finance issues cash from petty cash float. Employee submits original bill post purchase. Balance adjusted and recorded. 🔹 Records to Maintain: Petty cash vouchers Receipts Daily cash register",
+    "Attendance Regularization 🔹 Purpose: To handle attendance discrepancies or missed punches fairly. 🔹 Scope: All biometric and manual attendance systems. 🔹 Responsibility: Employee: Submit correction request Manager: Approve HR: Final update in HRMS 🔹 Procedure: Employee logs into portal → raises attendance regularization. Select date, reason, attach proof (if needed). Manager reviews and approves/rejects. HR updates attendance record. Reflects in payroll automatically. 🔹 Records to Maintain: Attendance correction forms Approvals Final updated logs",
+    "Employee Exit Process 🔹 Purpose: To manage employee separation professionally and ensure compliance. 🔹 Scope: All voluntary resignations, retirements, terminations. 🔹 Responsibility: Employee: Resignation submission Manager: Acceptance & feedback HR: Final settlement 🔹 Procedure: Employee submits resignation through HRMS. Manager reviews and accepts. HR shares exit checklist (IT, Admin clearance, Knowledge transfer). Last working day confirmed → Exit interview scheduled. HR collects ID, laptop, documents. Payroll team processes final settlement. HR disables access in systems. 🔹 Records to Maintain: Resignation form Exit clearance sheet Exit interview notes",
+    "Employee Grievance Handling 🔹 Purpose: To resolve employee complaints fairly and promptly. 🔹 Scope: All permanent and temporary employees. 🔹 Responsibility: Employee: Raise complaint HR/Grievance Officer: Investigate Leadership: Final action 🔹 Procedure: Employee submits grievance via portal/email/in person. HR acknowledges within 2 working days. HR investigates (interviews, documents). If required, grievance committee is formed. Findings and actions are documented. Final response shared with employee within 10 working days. 🔹 Records to Maintain: Complaint logs Investigation notes Action taken report",
+    "Employee Onboarding Process 🔹 Purpose: To ensure a smooth onboarding experience for all new employees. 🔹 Scope: Applicable to all full-time, part-time, and contractual hires. 🔹 Responsibility: Talent Acquisition Team: Initiate onboarding. HR Executive: Document collection, induction coordination. IT/Admin: Asset & ID provisioning. 🔹 Procedure: Offer letter accepted → Onboarding request initiated by recruiter. HR contacts new employee and shares onboarding checklist. Employee submits all required documents (ID, address proof, etc.). HR schedules Day 1 induction session. IT allocates laptop/email ID. Admin issues ID card. HR adds employee to payroll and HRMS system. Buddy assigned for first-week support. 🔹 Records to Maintain: Employee document folder (soft copy) Induction attendance sheet IT/Admin asset tracker",
+    "Leave Application Process 🔹 Purpose: To standardize the process of requesting, reviewing, and approving leaves. 🔹 Scope: All employees including interns and contract workers. 🔹 Responsibility: Employee: Raise request Reporting Manager: Approve/Reject HR: Leave tracking 🔹 Procedure: Employee logs into HR portal → fills leave form. Select leave type: Sick, Casual, Earned, etc. Enter dates and reason → Submit. Manager gets notification → approves/rejects within 2 days. HR updates leave balance in HRMS. Employee receives confirmation via email. 🔹 Records to Maintain: Leave requests (digital) Approval/rejection logs Leave balance records",
+    "Company-Wide Announcements 🔹 Purpose: To ensure consistent and timely dissemination of company-wide information. 🔹 Scope: All employees across locations and departments. 🔹 Responsibility: Internal Communication Team HR/Leadership: Content owners IT: Email delivery tools (Outlook/Intranet) 🔹 Procedure: Request for announcement received from department head or leadership. Content drafted and approved by IC + legal (if needed). Message formatted and scheduled via email or intranet. Announcement sent; delivery confirmed. Follow-up or clarification mails sent if required. 🔹 Records to Maintain: Announcement Request Log Final Mail Content Delivery Status Report",
+    "SOP 4: Employee Feedback Surveys 🔹 Purpose: To collect anonymous feedback to improve workplace policies and engagement. 🔹 Scope: All permanent employees. 🔹 Responsibility: IC & HR Team Data Analyst: Report generation 🔹 Procedure: Survey tool setup (Google Forms, Office Forms, etc.). Questions reviewed and approved by HR/Leadership. Survey shared with clear deadlines. Data collected, anonymized, and analyzed. Insights shared with leadership for action. 🔹 Records to Maintain: Survey Links Raw Feedback",
+    "🔹 Purpose: To promote company values and initiatives among employees. 🔹 Scope: All employee engagement and branding campaigns. 🔹 Responsibility: IC Team: Design and content HR: Coordinate initiatives Design Team: Visuals 🔹 Procedure: Identify campaign (e.g., Women’s Day, Ethics Week, Wellness Month). Design posters, mailers, videos. Execute campaign across multiple channels (TVs, Email, Intranet, WhatsApp groups). Track engagement (views, participation). Archive campaign assets for future use. 🔹 Records to Maintain: Campaign Plan Collaterals (images, videos, etc.) Engagement Report ─────────────────────────────",
+    "SOP 2: Internal Newsletter Creation 🔹 Purpose: To keep employees informed about organizational updates and achievements. 🔹 Scope: Monthly or quarterly internal newsletters. 🔹 Responsibility: IC Team: Collect, edit and design content Department SPOCs: Provide inputs Design Team: Layout 🔹 Procedure: Collect articles/events/photos from departments. Write/edit stories and features. Design layout using Canva/PPT/PDF templates. Get approval from HR/Leadership. Share via email, intranet, and printed bulletin boards. 🔹 Records to Maintain: Newsletter Files Approval Email Distribution Logs",
+    "SOP 3: Townhall Event Communication 🔹 Purpose: To effectively plan and communicate executive townhall sessions. 🔹 Scope: Quarterly or special leadership communication events. 🔹 Responsibility: IC Team: Planning, invitations Admin: Venue and logistics AV Team: Tech setup 🔹 Procedure: Align with leadership on townhall date and agenda. Create invitation email and calendar block. Coordinate logistics (venue, snacks, signage). Conduct session (live or virtual) and record Q&A. Send summary mail + feedback survey. 🔹 Records to Maintain: Invite Mailer Attendance Sheet Event Summary",
+    "Email ID Creation Process 🔹 Purpose: To ensure timely provisioning of official email accounts to new employees. 🔹 Scope: Applicable to all full-time and contract staff requiring email access. 🔹 Responsibility: HR: Initiate request IT: Create and share credentials 🔹 Procedure: HR sends email creation request with employee details. IT creates the account in company mail server (e.g., Microsoft 365). Assigns username as per company format (e.g., firstname.lastname@company.com). Temporary password is generated and shared securely with the employee. Email access tested. Credentials handed over with user manual/guidelines. 🔹 Records to Maintain: Email request log Credential issuance record User agreement for email usage",
+    "IT Asset Allocation (Laptop/Desktop) 🔹 Purpose: To manage the allocation of IT assets like laptops, desktops, and accessories to employees. 🔹 Scope: Applies to all employees who require company-issued IT hardware. 🔹 Responsibility: Employee: Raise asset request Manager: Approval IT Team: Allocation and tracking 🔹 Procedure: Employee raises an IT asset request through the Helpdesk or Asset Request Form. Reporting Manager reviews and approves the request. IT checks inventory and assigns an available asset. Asset handover form signed by employee. IT team updates Asset Tracker with asset tag, user name, date. Employee acknowledges receipt via email/portal. 🔹 Records to Maintain: Asset Request Forms Asset Handover Receipts Centralized IT Asset Tracker",
+    "Password Reset Process 🔹 Purpose: To define a secure method to reset passwords for email, ERP, VPN or internal systems. 🔹 Scope: All employees using company systems requiring login. 🔹 Responsibility: Employee: Raise request IT Team: Validate and reset 🔹 Procedure: Employee raises password reset request via IT Helpdesk or Portal. IT team verifies identity through registered mobile/email or HR confirmation. Resets password in relevant system. Shares temporary password through secure method (email/OTP portal). Employee updates password on next login. 🔹 Records to Maintain: Password reset request logs Approval email (if any) Ticket closure record",
+    "Software Installation Request 🔹 Purpose: To manage installation of licensed software while ensuring license compliance. 🔹 Scope: All employees requesting specialized software tools. 🔹 Responsibility: Employee: Raise request IT Team: Validate and install Procurement: License purchase (if required) 🔹 Procedure: Employee raises a request via ticketing system with software name & purpose. IT verifies availability of licenses and approval from reporting manager. If license available → Install software remotely or in person. If not available → Raise purchase request to Procurement. Update Software Inventory list with installation details. Employee signs Software Usage Acknowledgment. 🔹 Records to Maintain: Software request logs License inventory Approval & installation records",
+    "System Access Termination (Exit Employee) 🔹 Purpose: To revoke all IT system access for exiting employees. 🔹 Scope: All full-time, part-time, and contract employees leaving the company. 🔹 Responsibility: HR: Notify exit IT Team: Revoke access Admin: Collect ID/assets 🔹 Procedure: HR sends employee exit notification with last working day. On or before LWD, IT disables: Email VPN Application logins (ERP, Jira, etc.) Collect laptop & accessories (coordinate with Admin). IT confirms access removal and shares confirmation with HR. Update user status in Active Directory/IT systems as \"Inactive\". 🔹 Records to Maintain: Exit notification from HR Deactivation logs Asset return status",
+    "E-Learning Module Governance 🔹 Purpose: To manage and track online learning modules available to employees. 🔹 Scope: Internal LMS, LinkedIn Learning, Coursera, etc. 🔹 Responsibility: L&D Lead: Approve modules IT: Enable access Employees: Complete as per deadlines 🔹 Procedure: Courses assigned based on role, TNI or compliance need. Access given via LMS login. Reminders auto-triggered to pending users. Completion tracked via dashboard. Reports submitted to department heads monthly. 🔹 Records to Maintain: LMS Logs Completion Reports Feedback Forms",
+    "Onboarding Training for New Joiners 🔹 Purpose: To provide a structured orientation program to all new employees. 🔹 Scope: All new joiners across departments. 🔹 Responsibility: HR: Share joiner list L&D: Plan onboarding sessions Dept. Heads: Give functional overview 🔹 Procedure: New joiner list received from HR weekly. Onboarding training calendar created (company intro, tools, policy, culture). Functional sessions scheduled with department SPOCs. Completion report shared with HR and manager. Buddy/mentor assigned optionally. 🔹 Records to Maintain: Onboarding Checklist Attendance Tracker Trainer Slide Deck",
+    "Trainer Empanelment & Evaluation 🔹 Purpose: To select, onboard, and review trainers for internal and external sessions. 🔹 Scope: Technical, Soft skills, Leadership workshops. 🔹 Responsibility: L&D Manager: Select trainer Vendor Team (if applicable): Validate vendor QA Team: Evaluate delivery quality 🔹 Procedure: Trainer shortlisted via credentials and reference check. Trial session conducted. Approved trainer added to empanelment list. After every session → feedback scored. Low-rated trainers replaced/removed. 🔹 Records to Maintain: Trainer List Feedback Ratings Contracts/MOUs",
+    "Training Needs Identification (TNI) 🔹 Purpose: To identify skill gaps in employees and define appropriate training plans. 🔹 Scope: All functions and employees. 🔹 Responsibility: Team Leads: Submit skill gaps L&D Coordinator: Consolidate needs L&D Manager: Approve final TNI plan 🔹 Procedure: Quarterly TNI form shared to all departments. Managers fill required skillsets, performance issues. L&D compiles requests and identifies common topics. Annual/quarterly training calendar prepared. Management approval taken before rollout. 🔹 Records to Maintain: TNI Forms Training Calendar Approval Sheet",
+    "Training Program Execution 🔹 Purpose: To deliver internal or external training programs to improve employee capabilities. 🔹 Scope: Technical, behavioral, and compliance trainings. 🔹 Responsibility: L&D Coordinator: Schedule & logistics Trainers: Conduct sessions L&D Manager: Monitor attendance and feedback 🔹 Procedure: Session created in LMS or training portal. Trainer booked (internal/external). Participants notified via email/calendar invite. Attendance and training feedback captured. Certificate issued (if applicable). 🔹 Records to Maintain: Attendance Sheet Feedback Form Trainer Invoice (if external)",
+    "Contract Review & Approval 🔹 Purpose: To ensure that all external agreements are legally compliant and protect the company’s interests. 🔹 Scope: All vendor, client, partnership, and employment contracts. 🔹 Responsibility: Business Unit: Draft/initiate contract Legal Team: Review & approve Finance/Compliance: Input on clauses (if needed) 🔹 Procedure: Contract draft received from business or vendor. Legal team reviews all clauses (payment, liability, NDA, term, etc.). Changes suggested → revised copy shared with both parties. Final contract approved and digitally signed. Copy stored in central repository (SharePoint/Contract DB). 🔹 Records to Maintain: Original Draft Reviewed Contract Final Signed Copy",
+    "IP Protection & Trademark Filing 🔹 Purpose: To protect company-owned intellectual property and brand assets. 🔹 Scope: Logos, brand names, product names, designs, code, etc. 🔹 Responsibility: Product/Marketing: Submit IP details Legal Team: File with authorities Finance: Release filing fee 🔹 Procedure: Business shares asset details (logo, content, software code, etc.). Legal verifies originality and classification. Trademark or IP filing done online (govt portal). Acknowledgment and certificate tracked. Renewal monitored annually. 🔹 Records to Maintain: IP Filing Form Acknowledgment Copy IP Certificate",
+    ": Legal Notice Handling 🔹 Purpose: To manage and respond to legal notices efficiently and compliantly. 🔹 Scope: Any legal communication received from external parties. 🔹 Responsibility: Legal Head: Review and respond Concerned Department: Provide context/facts Management: Approve final response 🔹 Procedure: Legal notice received (physical or email). Logged into legal tracker. Assigned to responsible legal associate. Draft reply prepared based on facts and legal position. Final reply sent via registered post or legal email. 🔹 Records to Maintain: Notice Copy Response Draft Dispatch Proof ────────────────────────",
+    "Legal Risk Assessment 🔹 Purpose: To identify legal risks in operations and suggest preventive action. 🔹 Scope: All departments and key business activities. 🔹 Responsibility: Legal Team: Conduct assessment Business Unit: Share process flow/data Compliance: Coordinate where needed 🔹 Procedure: Department-wise legal audit planned annually. Policies, contracts, and practices reviewed. Legal risk register updated with high/medium/low items. Preventive actions shared to departments. Follow-up review done after 3–6 months. 🔹 Records to Maintain: Legal Risk Register Audit Checklist Closure Report ─────────────────────────────",
+    "Litigation Management 🔹 Purpose: To track and manage ongoing court cases or legal disputes. 🔹 Scope: All active or potential legal matters involving the company. 🔹 Responsibility: Legal Counsel: Represent company Business Team: Support with facts/evidence Management: Approve legal strategy 🔹 Procedure: All ongoing cases listed in litigation register. Case briefs and lawyer engagement documented. Hearing dates tracked in calendar. Case updates shared to stakeholders after each hearing. Closed case files archived. 🔹 Records to Maintain: Litigation Register Lawyer Contracts Hearing Notes",
+    "Brand Asset Governance 🔹 Purpose: To ensure consistent usage of brand assets (logo, fonts, templates, etc.) 🔹 Scope: All internal/external branding activities. 🔹 Responsibility: Brand Manager: Owns brand guidelines Design Team: Delivers approved creatives All Departments: Follow standards 🔹 Procedure: All brand assets stored in central repository. Usage guidelines circulated to all departments. Before external release, design reviewed by Brand Manager. Improper usage reported → correction initiated. Brand guideline reviewed annually. 🔹 Records to Maintain: Brand Guidelines Asset Repository Link Design Review Sheet ─────────────────────────────",
+    "Campaign Planning & Execution 🔹 Purpose: To plan, execute, and monitor marketing campaigns effectively. 🔹 Scope: Digital, offline, email, product launch, seasonal campaigns. 🔹 Responsibility: Marketing Manager: Plan & approve Digital Team: Execute campaign Content Team: Provide creatives 🔹 Procedure: Campaign objective defined (e.g., leads, traffic, awareness). Budget finalized and timeline created. Content and creative assets developed and reviewed. Campaign launched on platforms (social media, ads, email). Performance monitored daily. Report shared after campaign closure. 🔹 Records to Maintain: Campaign Brief Document Content Approvals Performance Dashboard ─────────────────────────────",
+    "Event & Webinar Management 🔹 Purpose: To organize in-person and virtual events that align with marketing goals. 🔹 Scope: Internal webinars, external client events, product demos. 🔹 Responsibility: Event Coordinator: Setup Content & Design Team: Support Marketing Manager: Approvals 🔹 Procedure: Objective and audience defined. Platform/vendor identified (Zoom, MS Teams, hotel, etc.). Invitations sent; registration tracked. Agenda, slides, speakers finalized. Event conducted → feedback taken. Report submitted post-event. 🔹 Records to Maintain: Event Brief Participant List Feedback Summary",
+    "Lead Generation via Digital Channels 🔹 Purpose: To generate qualified leads through paid ads, landing pages, and SEO. 🔹 Scope: Google Ads, Facebook/LinkedIn Ads, SEO pages, gated content. 🔹 Responsibility: Digital Marketing Analyst: Execute & monitor Content Writer: Copywriting Sales Team: Lead follow-up 🔹 Procedure: Landing page with CTA prepared & tested. Target audience defined → Ads launched on chosen platforms. Leads captured via forms → stored in CRM. Marketing qualifies (MQL) and assigns to sales team. Daily tracking and reporting. 🔹 Records to Maintain: Lead Funnel Sheet MQL/SQL Tracker Ad Spend Logs",
+    "Social Media Content Management 🔹 Purpose: To create, schedule, and monitor content on official social media channels. 🔹 Scope: LinkedIn, Instagram, Twitter (X), Facebook, YouTube, etc. 🔹 Responsibility: Social Media Lead: Content calendar Design Team: Creatives Marketing Head: Final approval 🔹 Procedure: Monthly content calendar prepared by 25th of each month. Posts drafted, hashtags added, and visuals created. Final posts reviewed and approved. Scheduled via tool (e.g., Buffer, Hootsuite). Engagement monitored and monthly summary prepared. 🔹 Records to Maintain: Social Media Calendar Post Approval Sheet Engagement Metrics",
+    "Daily Task Scheduling & Monitoring 🔹 Purpose: To ensure all operational activities are scheduled and completed on time. 🔹 Scope: Applies to all daily deliverables, SLAs, and operational teams. 🔹 Responsibility: Operations Lead: Planning & tracking Team Members: Task execution Quality/PMO: Review performance 🔹 Procedure: Daily tasks listed in task tracker / project tool (e.g., Jira, Asana). Tasks assigned to team members with deadlines. Daily stand-up calls conducted to monitor progress. Bottlenecks or escalations discussed with manager. End-of-day report generated and shared with stakeholders. 🔹 Records to Maintain: Daily Task Sheet Stand-up Minutes Performance Dashboard",
+    "Process Documentation & Version Control 🔹 Purpose: To maintain up-to-date and version-controlled process documents. 🔹 Scope: All SOPs, work instructions, checklists used by operations. 🔹 Responsibility: Ops SME: Draft or update QA/Process Excellence: Review Operations Head: Approve 🔹 Procedure: New or updated SOP created using company-approved template. Reviewed by QA/Process team. Final version saved with version number and approval date. Old version archived in version control folder. Team informed of updated process. 🔹 Records to Maintain: SOP Tracker Version History Sheet Approved Templates",
+    "Process Escalation Matrix 🔹 Purpose: To define standard path to escalate issues based on severity and impact. 🔹 Scope: Applies to internal system issues, client queries, and delivery bottlenecks. 🔹 Responsibility: Team: Identify issue Lead: First escalation Ops Manager/Client SPOC: Final point 🔹 Procedure: Employee identifies critical issue (missed TAT, client delay, etc). Logs issue in escalation tracker with time and description. Escalated to lead → if unresolved in 1 hour → escalated to next level. All updates recorded until issue is closed. Root cause analysis documented. 🔹 Records to Maintain: Escalation Matrix Incident Log RCA Tracker",
+    "Shift Handover & Transition 🔹 Purpose: To ensure smooth shift-wise handover of work without errors or misses. 🔹 Scope: Applicable to 24x7 support teams or multi-shift operations. 🔹 Responsibility: Shift Lead: Handover report Incoming Shift: Acknowledge Operations Manager: Audit 🔹 Procedure: Outgoing shift prepares shift summary (pending, completed tasks). Issues/escalations documented. Incoming shift verifies and acknowledges handover. If escalation required → Informed to manager. Report stored in shared drive or tool. 🔹 Records to Maintain: Shift Handover Log Escalation Sheet Daily Ops Summary ─────────────────────────────",
+    "SLA Tracking & Client Reporting 🔹 Purpose: To monitor Service Level Agreements (SLAs) and send timely reports to clients. 🔹 Scope: All client-facing operational metrics and reporting deliverables. 🔹 Responsibility: Ops Team: Track metrics Reporting SPOC: Generate reports Account Manager: Share with client 🔹 Procedure: All SLA parameters (e.g., TAT, Accuracy) tracked daily. Weekly/Monthly report prepared with charts and summaries. Reviewed by team lead before client submission. Report sent to client within agreed timeline. Deviations highlighted with corrective actions. 🔹 Records to Maintain: SLA Report Sheet Client Submission Log Escalation Register",
+    "Final Settlement (F&F) 🔹 Purpose: To clear dues and settle salary of employees exiting the company. 🔹 Scope: All employees who resign, retire, or are terminated. 🔹 Responsibility: HR: Exit formalities Payroll: Prepare F&F Finance: Approve payment 🔹 Procedure: HR initiates exit checklist after notice period. Payroll calculates notice pay, leave encashment, bonuses, recoveries. F&F statement prepared and shared with employee. Employee signs off. Payment done within 15 days of LWD (last working day). 🔹 Records to Maintain: F&F Statement Exit Checklist Payment Confirmation",
+    "Income Tax & TDS Deduction 🔹 Purpose: To deduct correct TDS from employee salaries based on tax regime. 🔹 Scope: All taxable employees. 🔹 Responsibility: Payroll Team: Calculate and deduct TDS Employees: Submit investment proofs Finance: Deposit TDS to govt 🔹 Procedure: Employees declare tax-saving investments at year start. Monthly TDS deducted based on declaration. Form 16 generated after FY. TDS deposited to government portal by 7th of next month. Quarterly TDS returns filed. 🔹 Records to Maintain: TDS Calculation Sheet Proof Submission Log TDS Challan Receipts",
+    "SOP 1: Monthly Payroll Processing 🔹 Purpose: To ensure accurate and timely salary disbursement to employees. 🔹 Scope: All full-time, part-time, and contractual employees. 🔹 Responsibility: Payroll Team: Process salaries HR: Provide inputs (LOP, attendance, new joinees, exits) Finance: Transfer funds 🔹 Procedure: Collect attendance, LOP, overtime, and final settlement inputs from HR. Validate data and upload to payroll system. Review deductions (PF, ESI, TDS, loans, etc.). Salary register generated and verified. Finance transfers salary on payday. 🔹 Records to Maintain: Salary Register Payroll Inputs Sheet Bank Transfer Proof",
+    "SOP 4: Payroll Compliance & Statutory Filing 🔹 Purpose: To ensure compliance with statutory payroll regulations. 🔹 Scope: PF, ESI, PT, LWF, and other contributions. 🔹 Responsibility: Payroll Team: Calculate and prepare challans Compliance Officer: File reports 🔹 Procedure: Monthly contributions calculated for PF, ESI, PT, etc. Challans generated and paid before due dates. Monthly/quarterly filings done on govt portals. Audits and inspections managed with support docs. 🔹 Records to Maintain: ECR (PF) File ESI Report Statutory Payment Receipts",
+    "Payroll Query Management 🔹 Purpose: To handle employee queries related to salary, tax, PF, etc. 🔹 Scope: All employees across locations. 🔹 Responsibility: Payroll Helpdesk HR Coordinator (location-specific) 🔹 Procedure: Queries received via email or HRMS portal. Logged in payroll query tracker. Response provided within 48 hours. Complex cases escalated to senior payroll officer. Query status updated and closed. 🔹 Records to Maintain: Query Tracker Response Logs Escalation Report",
+    "Annual Vendor Evaluation 🔹 Purpose: To assess vendor performance annually based on delivery, quality, and service. 🔹 Scope: All vendors on the Approved Vendor List. 🔹 Responsibility: Procurement: Evaluation Stakeholders: Feedback Finance: Payment compliance check 🔹 Procedure: Procurement collects performance data: on-time delivery, product quality, support. Stakeholder feedback collected via standard evaluation form. Vendors rated on scale (e.g., 1–5). Non-performing vendors flagged or removed. Evaluation summary documented. 🔹 Records to Maintain: Vendor Evaluation Form Performance Summary Decision Report",
+    "Emergency Procurement 🔹 Purpose: To enable urgent procurement in case of critical equipment failure or emergencies. 🔹 Scope: Applicable only for urgent and essential needs. 🔹 Responsibility: Requesting Manager: Justify urgency Procurement Head: Approve exception Finance: Budget validation 🔹 Procedure: Manager submits Emergency Purchase Note with justification. Procurement bypasses normal bidding → uses pre-approved vendor. Approval from HOD and Finance Head obtained. PO raised immediately. Delivery tracked and documented. Regularize process after emergency. 🔹 Records to Maintain: Emergency Purchase Justification Fast-track PO Delivery records",
+    "Goods Receipt & Inspection Process 🔹 Purpose: To ensure goods received match the PO and are in acceptable condition. 🔹 Scope: All incoming physical goods purchased through Procurement. 🔹 Responsibility: Stores/Admin: Receive goods Requesting Department: Inspect Procurement: Update status 🔹 Procedure: Vendor delivers goods → Stores verifies quantity & condition. Requesting department inspects functionality/specifications. Goods Received Note (GRN) prepared and signed. Discrepancies reported to Procurement. Procurement updates ERP system. GRN submitted to Finance for payment. 🔹 Records to Maintain: GRN copies Inspection report Discrepancy note (if any)",
+    "Purchase Requisition to Purchase Order Process 🔹 Purpose: To standardize how goods/services are requested and procured. 🔹 Scope: Applicable to all departments requesting purchases through Procurement. 🔹 Responsibility: Requesting Department: Raise requisition Procurement Team: Process PO Finance: Budget approval 🔹 Procedure: Department raises Purchase Requisition (PR) in ERP system. Manager approves the PR. Procurement verifies details and gets budget approval from Finance. RFQ (Request for Quotation) sent to 3 vendors. After vendor selection → Purchase Order (PO) is generated. PO sent to vendor. Delivery timeline tracked. 🔹 Records to Maintain: PR/PO forms Vendor quotations Approval emails",
+    "Vendor Registration & Onboarding 🔹 Purpose: To formally assess and register new vendors. 🔹 Scope: All new vendors supplying goods/services. 🔹 Responsibility: Procurement: Collect documents, verify Finance: Validate bank & tax details Legal: Review agreements 🔹 Procedure: Vendor submits registration form with documents (PAN, GST, bank proof). Procurement verifies credentials and business type. Legal team checks NDA or contract terms. Finance team verifies bank & tax information. Once cleared, vendor is added to Approved Vendor List in ERP. Welcome email sent to vendor. 🔹 Records to Maintain: Vendor registration form KYC documents Approval workflow record",
+    "Calibration Sessions 🔹 Purpose: To ensure consistency in audit ratings across different QA analysts and Ops teams. 🔹 Scope: QA Team, Operations, Trainers. 🔹 Responsibility: QA Lead: Schedule & facilitate Ops Lead: Participate Trainers: Clarify process queries 🔹 Procedure: QA selects audit samples (calls, cases, tickets). Shared with Ops & QA team members for review. All score independently → results discussed in meeting. Differences resolved, and final rating finalized. Session summary documented. 🔹 Records to Maintain: Calibration Sample Set Session Minutes Final Ratings Comparison ───────────────────────",
+    "Error Categorization & Root Cause Analysis (RCA) 🔹 Purpose: To analyze quality errors and suggest corrective measures to reduce repeat issues. 🔹 Scope: Applicable to all quality failures and escalations. 🔹 Responsibility: QA Analyst: Record and classify errors Ops Lead: Perform RCA QA Head: Approve actions 🔹 Procedure: QA tracks all critical & repeat errors. Errors grouped by type (Data entry, TAT miss, Soft skills, etc.). RCA form filled with issue description, root cause, and proposed fix. Review meeting conducted monthly. Training/process change initiated if needed. 🔹 Records to Maintain: Error Log Sheet RCA Report Corrective Action Tracker",
+    "Quality Audit Process 🔹 Purpose: To evaluate process adherence and identify improvement areas through regular audits. 🔹 Scope: Applies to all operational and support functions. 🔹 Responsibility: QA Analyst: Audit execution Team Lead: Input/support QA Manager: Review findings 🔹 Procedure: QA team prepares monthly audit plan (processes & dates). Random sample selected (based on % criteria). QA conducts audit → checklist-based review. Audit findings documented with severity score. Report shared with concerned team for action. Closure verified in next audit cycle. 🔹 Records to Maintain: Audit Checklist Audit Scorecard Action Closure Tracker",
+    "Quality Policy Review & Revision 🔹 Purpose: To ensure quality framework remains aligned to business needs and customer expectations. 🔹 Scope: All departments using QA monitoring. 🔹 Responsibility: QA Head: Initiate review Process Excellence: Provide inputs Management: Final sign-off 🔹 Procedure: QA Head initiates annual review of quality policy. Inputs taken from Operations, Clients, and Trainers. Proposed updates documented and circulated. Final draft approved by leadership. Updated version shared with teams and uploaded to repository. 🔹 Records to Maintain: Policy Versions Review Notes Approval Mails",
+    "Quality Scorecard Publishing 🔹 Purpose: To track and share performance metrics of individuals/teams regularly. 🔹 Scope: Customer service, back office, operations teams. 🔹 Responsibility: QA Team: Compile data Leads: Acknowledge and improve Ops Head: Monitor trends 🔹 Procedure: QA records accuracy % for each employee weekly/monthly. Common errors classified into categories. Scorecard includes accuracy %, error count, top issues. Final version published to Ops leads and HR. Feedback loop for performance improvement initiated. 🔹 Records to Maintain: Scorecard File Historical Trends Sheet Error Category Logs",
+    "Candidate Sourcing & Screening 🔹 Purpose: To source suitable candidates and conduct initial profile screening. 🔹 Scope: All open job positions. 🔹 Responsibility: Recruiter: Source and screen Hiring Manager: Review shortlist External Agencies: If engaged 🔹 Procedure: JD published on company portal, job boards, LinkedIn, etc. Recruiter screens resumes based on JD match. Initial telephonic screening for interest, salary, notice period. Shortlist shared with Hiring Manager. Tracker updated with status. 🔹 Records to Maintain: Candidate Screening Sheet Shortlist Tracker JD Postings",
+    "📄 SOP 3: Interview Coordination 🔹 Purpose: To manage end-to-end interview scheduling, communication, and feedback. 🔹 Scope: All candidates shortlisted for interviews. 🔹 Responsibility: Recruiter: Schedule interviews Panel: Attend and provide feedback Candidate Experience SPOC: Communicate updates 🔹 Procedure: Interview slots collected from panel. Candidate informed of date/time/medium (in-person/Zoom/MS Teams). Calendar invites sent with resume + JD. Feedback form shared post-interview. Final scores submitted for decision. 🔹 Records to Maintain: Interview Schedule Tracker Feedback Forms Interview Attendance Log",
+    "Job Requisition Approval 🔹 Purpose: To initiate hiring by receiving necessary approvals for new or replacement positions. 🔹 Scope: All departments requesting new hires. 🔹 Responsibility: Hiring Manager: Raise requisition HRBP: Validate Department Head: Approve Finance: Budget confirmation 🔹 Procedure: Hiring Manager fills job requisition form (JR Form) with role details. HRBP checks job level, salary band, and role justification. Department Head approves the request. Finance confirms headcount budget. Final approval logged in ATS (Applicant Tracking System). 🔹 Records to Maintain: JR Form Approval Trail Budget Confirmation Email",
+    "Offer Rollout & Acceptance 🔹 Purpose: To issue offers and confirm acceptance formally. 🔹 Scope: All selected candidates. 🔹 Responsibility: Recruiter: Prepare offer Compensation Team: Validate salary HR Head: Approve final offer 🔹 Procedure: CTC approval received from HR/Finance. Offer letter generated from HRMS system. Sent via email with joining date and document checklist. Candidate response tracked. Acceptance recorded and onboarding triggered. 🔹 Records to Maintain: Offer Letter Approval Sheet Offer Acceptance Mail",
+    "Recruitment MIS & Reporting 🔹 Purpose: To report hiring progress, status, and open positions to management. 🔹 Scope: Monthly, quarterly, and ad-hoc reports. 🔹 Responsibility: TA Lead: Generate reports MIS Analyst: Maintain dashboards HR Head: Present to management 🔹 Procedure: Data collected from ATS and Excel trackers. Metrics prepared: Open Reqs, Hires, TAT, Offer Dropouts, etc. Dashboards updated weekly. Summary shared with HR Head. Reports submitted in HR Review meetings. 🔹 Records to Maintain: Recruitment Dashboard Weekly Hiring Summary TAT (Turnaround Time) Report Recruitment MIS & Reporting 🔹 Purpose: To report hiring progress, status, and open positions to management. 🔹 Scope: Monthly, quarterly, and ad-hoc reports. 🔹 Responsibility: TA Lead: Generate reports MIS Analyst: Maintain dashboards HR Head: Present to management 🔹 Procedure: Data collected from ATS and Excel trackers. Metrics prepared: Open Reqs, Hires, TAT, Offer Dropouts, etc. Dashboards updated weekly. Summary shared with HR Head. Reports submitted in HR Review meetings. 🔹 Records to Maintain: Recruitment Dashboard Weekly Hiring Summary TAT (Turnaround Time) Report 🔹 Purpose: To report hiring progress, status, and open positions to management. 🔹 Scope: Monthly, quarterly, and ad-hoc reports. 🔹 Responsibility: TA Lead: Generate reports MIS Analyst: Maintain dashboards HR Head: Present to management 🔹 Procedure: Data collected from ATS and Excel trackers. Metrics prepared: Open Reqs, Hires, TAT, Offer Dropouts, etc. Dashboards updated weekly. Summary shared with HR Head. Reports submitted in HR Review meetings. 🔹 Records to Maintain: Recruitment Dashboard Weekly Hiring Summary TAT (Turnaround Time) Report",
+    "Internal Audit Process 🔹 Purpose: To evaluate internal controls and ensure policy compliance. 🔹 Scope: Applies to Finance, Procurement, IT, HR, and Operations. 🔹 Responsibility: Audit Team: Plan and conduct Department Heads: Provide data Risk & Compliance Head: Review findings 🔹 Procedure: Annual audit calendar prepared. Auditors collect SOPs, logs, records for review. Issues categorized as major/minor observations. Corrective Action Plan (CAP) shared with department. Follow-up audit in 30–60 days. 🔹 Records to Maintain: Audit Plan Audit Observation Sheet Corrective Action Reports ─────────────────────────────",
+    "Policy Awareness & Acknowledgement 🔹 Purpose: To ensure all employees are aware of key organizational policies and accept them. 🔹 Scope: Code of Conduct, IT Policy, Data Privacy, Anti-Bribery, etc. 🔹 Responsibility: HR: Onboarding policy training Compliance Team: Maintain record Employees: Acknowledge 🔹 Procedure: Policies stored in a central policy portal or SharePoint. Employees required to read and digitally sign every policy. Automated reminders sent if not signed. Annual refresh & training conducted. Non-compliance escalated to reporting manager. 🔹 Records to Maintain: Policy Sign-off Sheet Training Attendance Email Reminder Logs",
+    "Regulatory Compliance Monitoring 🔹 Purpose: To ensure the organization follows all legal and industry regulations. 🔹 Scope: All functions covered under external laws or internal audit policies. 🔹 Responsibility: Compliance Officer: Track & update laws All Dept. Leads: Ensure execution Legal Team: Interpret law 🔹 Procedure: Maintain regulation tracker by domain (IT Act, GST, GDPR, etc.). Monthly checklists run to ensure compliance (tax filings, audit logs, etc.). Any deviation/escalation logged. Quarterly compliance report submitted to management. In case of change in regulation → teams updated via mail/training. 🔹 Records to Maintain: Regulation Tracker Monthly Compliance Log Audit Trail Reports",
+    "Risk Identification & Assessment 🔹 Purpose: To proactively identify and assess potential risks that may affect the organization’s operations, finance, data, or reputation. 🔹 Scope: Applies to all departments and business units. 🔹 Responsibility: Department Heads: Report risks Risk Officer: Assess and rate risks Compliance Head: Approve final risk register 🔹 Procedure: Risk Identification Form shared quarterly to all departments. Risks collected → categorized (financial, legal, IT, etc.). Risk scores calculated (Impact × Likelihood). Top risks recorded in Risk Register. Register shared with management & mitigation plans defined. 🔹 Records to Maintain: Risk Identification Forms Risk Register Mitigation Tracker",
+    "Whistleblower Policy Implementation 🔹 Purpose: To allow employees to confidentially report unethical behavior or violations. 🔹 Scope: All full-time, contract, and vendor staff. 🔹 Responsibility: Compliance Officer: Handle reports HR: Support investigation Management: Take decisions 🔹 Procedure: Anonymous reporting channel (email/portal) maintained. Complaints routed to compliance desk. Preliminary review conducted within 7 days. If valid → investigation initiated with HR/legal. Final decision recorded and closed confidentially. 🔹 Records to Maintain: Complaint Register Investigation Report Closure Summary",
+    "CCTV Monitoring & Storage 🔹 Purpose: To ensure 24x7 surveillance and secure storage of CCTV footage. 🔹 Scope: All office entrances, sensitive areas, server rooms, parking. 🔹 Responsibility: Security: Live monitoring IT: Storage and retrieval Admin: Incident escalation 🔹 Procedure: CCTV feeds monitored 24/7 by security. Monthly check on camera health and angles. All footage auto-recorded and retained for 90 days. Any suspicious activity noted and escalated to Admin & HR. Footage shared only with authorized management. 🔹 Records to Maintain: Incident report Access request log Camera maintenance log",
+    "Emergency Evacuation Procedure 🔹 Purpose: To ensure safe evacuation of all employees during fire, earthquake, or emergency. 🔹 Scope: All staff, visitors, and on-site personnel. 🔹 Responsibility: Security: Lead evacuation Fire Marshals: Assist Admin: Coordinate with external teams 🔹 Procedure: On alarm, Security announces evacuation over PA system. Floor Marshals assist employees to nearest exit. Lifts avoided; staircases used. Assembly at emergency zone. Headcount done; any missing person reported. Fire team or emergency services contacted if needed. 🔹 Records to Maintain: Fire drill report Evacuation map Attendance checklist ───────────────────────────",
+    "Employee Entry & Exit Control 🔹 Purpose: To ensure only authorized employees enter/exit office premises. 🔹 Scope: All full-time, contract, and temporary employees. 🔹 Responsibility: Security Team: ID check & gate control Admin: Maintain employee access list HR: Share joining/leaving info 🔹 Procedure: Security checks valid ID card at gate. Entry registered in logbook/biometric. For exit, random checks and bag scan done (as per policy). For ex-employees, access revoked on last working day. Any ID misuse reported to Admin immediately. 🔹 Records to Maintain: Entry/exit logs Access list Incident reports (if any)",
+    ": Incident Reporting & Investigation 🔹 Purpose: To report and investigate security breaches, theft, or misconduct. 🔹 Scope: All internal and external incidents affecting office security. 🔹 Responsibility: Security Officer: Log and report Admin/HR: Investigation Legal: If required 🔹 Procedure: Security logs incident in Incident Register. CCTV reviewed, statements collected. Report shared with Admin and HR. Investigation initiated within 24 hours. Corrective action taken — warning, fine, policy update. Final report archived for audit. 🔹 Records to Maintain: Incident Register Investigation notes Action taken record",
+    "Visitor Management & Escorting 🔹 Purpose: To manage and monitor all visitors entering company premises. 🔹 Scope: Clients, vendors, auditors, delivery persons, etc. 🔹 Responsibility: Security: Verification & pass issue Host: Escort responsibility Admin: Visitor record archive 🔹 Procedure: Visitor arrives and shares valid ID proof. Details logged in Visitor Register / digital app. Host is contacted for approval. Visitor issued a temporary pass and escorted inside. On exit, pass collected and exit time recorded. 🔹 Records to Maintain: Visitor Register ID proof copies (if required) Visitor movement log",
+    "Courier & Dispatch Management 🔹 Purpose: To track and manage all inbound and outbound courier activity. 🔹 Scope: Applicable to courier shipments across branches/vendors/clients. 🔹 Responsibility: Admin: Dispatch & receipt Front Office: Physical handling Employees: Raise requests 🔹 Procedure: Employee submits courier request to Admin. Admin prepares label, logs details, and hands over to courier partner. Tracking ID shared with employee. For incoming courier, Front Office logs package and notifies recipient. Courier register updated daily. 🔹 Records to Maintain: Courier register (inbound/outbound) Delivery proofs Vendor invoice",
+    "Facility Maintenance Request 🔹 Purpose: To ensure timely repair and maintenance of office infrastructure. 🔹 Scope: Applicable to all company facilities – air conditioning, plumbing, electrical, furniture. 🔹 Responsibility: Employee: Raise request Admin: Assign technician/vendor Maintenance Team: Execution & closure 🔹 Procedure: Employee raises a facility issue via email/helpdesk. Admin logs complaint and assigns it to internal team/vendor. Issue inspected within 24 hours. Technician performs maintenance. Admin verifies job completion and closes the request. Feedback collected from requester. 🔹 Records to Maintain: Complaint register Work completion slip Vendor invoice (if applicable) ─────────────────────",
+    "Office Access & ID Card Issuance 🔹 Purpose: To control secure access to company premises and provide ID cards to employees. 🔹 Scope: Applicable to all full-time, part-time, and contract staff. 🔹 Responsibility: HR: Request for ID card Admin: ID card generation, Access control Security: Physical handover and entry validation 🔹 Procedure: HR shares new employee details with Admin. Admin team captures photo & prints ID card. Access zones assigned as per employee role (e.g., Floor 3, Lab). ID card activated and handed to employee on Day 1. Security team logs the handover. For lost cards, replacement request and fine applicable. 🔹 Records to Maintain: ID issuance register Access permission log Lost ID card report",
+    "Travel Booking & Reimbursement 🔹 Purpose: To manage employee business travel bookings and post-travel claims. 🔹 Scope: Applicable to all employees eligible for official travel. 🔹 Responsibility: Employee: Request travel Admin: Bookings Finance: Reimbursement 🔹 Procedure: Employee raises travel request with purpose, dates, locations. Manager approves request. Admin books flights/hotels and shares itinerary. After travel, employee submits bills with travel claim form. Admin verifies receipts and travel log. Forwarded to Finance for reimbursement. 🔹 Records to Maintain: Travel request forms Booking confirmation copies Approved claim documents",
+    "Visitor Management Process 🔹 Purpose: To regulate and track all visitors entering the company premises. 🔹 Scope: Applicable to guests, vendors, clients, and other external visitors. 🔹 Responsibility: Security: Gate pass & ID check Admin: Coordination Host Employee: Acknowledgement 🔹 Procedure: Visitor reports to security → shares name, ID proof, and purpose. Security logs details in Visitor Register. Host employee is informed for approval. Visitor issued gate pass and guided to waiting area. On exit, gate pass collected and visit time recorded. Daily report maintained by Admin. 🔹 Records to Maintain: Visitor Register Gate Pass Copies Daily Visitor Log",
+    "Alternate Workspace Activation 🔹 Purpose: To enable employees to work from backup location or home during office unavailability. 🔹 Scope: All employees in affected location. 🔹 Responsibility: Admin: Setup alternate office IT: Provide access HR: Employee check-in 🔹 Procedure: Emergency declared by Management. Admin activates alternate office or WFH setup. IT team ensures laptop, VPN, access tools ready. Employees informed & attendance monitored. Normal operations resumed after green signal. 🔹 Records to Maintain: Activation Log Employee Status Sheet VPN Access Logs",
+    "BCP & DR Testing 🔹 Purpose: To validate readiness of continuity and recovery plans. 🔹 Scope: IT systems, emergency communication, alternate office setup. 🔹 Responsibility: BCP Lead: Plan and execute tests Department SPOCs: Participate Audit Team: Observe and report 🔹 Procedure: Annual test calendar created. Mock drill planned with scenario. Participants informed and roles assigned. Execution monitored and documented. Gaps identified → corrective actions initiated. 🔹 Records to Maintain: Test Plan Execution Report Gap/Improvement Report ─────────────────────────",
+    "Business Continuity Plan (BCP) Development 🔹 Purpose: To prepare a plan ensuring critical business operations continue during disruptions. 🔹 Scope: All critical functions: IT, Finance, HR, Operations, etc. 🔹 Responsibility: BCP Coordinator: Plan drafting Department Heads: Provide input Management: Approve final BCP 🔹 Procedure: Identify business-critical processes. Define RTO (Recovery Time Objective) and RPO (Recovery Point Objective). Document dependencies, contacts, alternate site access. Create department-wise continuity steps. Get approval and circulate to all key stakeholders. 🔹 Records to Maintain: Departmental BCPs RTO/RPO Sheets BCP Approval Logs ─────────────────────────────",
+    "Crisis Communication Protocol 🔹 Purpose: To communicate effectively with stakeholders during business disruption. 🔹 Scope: Employees, clients, vendors, partners. 🔹 Responsibility: Crisis Communication Officer: Send alerts HR: Employee updates Client Partner: Customer messages 🔹 Procedure: Templates created for common scenarios (data breach, natural disaster, etc.). Message reviewed and approved by BCP Head. Sent via email, SMS, Teams, or internal portal. Daily update shared during crisis period. Final message sent after recovery. 🔹 Records to Maintain: Alert Logs Message Templates Communication Timeline ────────────────────",
+    "Disaster Recovery (DR) Plan Execution 🔹 Purpose: To restore IT systems and services during/after a disaster. 🔹 Scope: All critical IT infrastructure and data systems. 🔹 Responsibility: IT DR Team: Restore systems BCP Team: Communicate status Department SPOCs: Confirm restoration 🔹 Procedure: Disaster declared by BCP Head. IT triggers DR plan: initiate backup servers, data restore. Alternate communication systems activated. Users informed with timelines. Post-recovery review conducted. 🔹 Records to Maintain: DR Logs Backup Recovery Sheets Incident Summary ────────────────────────",
+    "Complaint Escalation Process 🔹 Purpose: To manage customer complaints through a structured escalation process. 🔹 Scope: All critical and unresolved customer issues. 🔹 Responsibility: Support Executive: Escalate properly Team Lead: Investigate Manager: Resolve or compensate if needed 🔹 Procedure: Complaint marked as \"Critical\" in CRM. Auto-escalation to Team Lead triggered. Root cause analysis done within 24 hours. Action taken and communicated to the customer. Issue logged in complaint register for monthly review. 🔹 Records to Maintain: Complaint Log RCA Sheet Customer Acknowledgment",
+    "Customer Query Handling 🔹 Purpose: To ensure prompt and accurate resolution of customer queries through email, phone, or chat. 🔹 Scope: All customer communication channels. 🔹 Responsibility: Customer Support Executives: Handle and log queries Team Lead: Escalation resolution CRM Admin: Tool maintenance 🔹 Procedure: Customer sends query via email/chat/phone. Query logged into CRM (Zendesk, Freshdesk, etc.). Support team responds within SLA (e.g., 4 hours). If unresolved, escalated to senior support. Once resolved, ticket closed and feedback requested. 🔹 Records to Maintain: Query Ticket Resolution Summary SLA Report",
+    "Feedback Collection & Analysis 🔹 Purpose: To gather and analyze customer feedback for service improvement. 🔹 Scope: All post-resolution interactions. 🔹 Responsibility: Customer Support Team: Collect feedback Quality Analyst: Review and report Management: Take action 🔹 Procedure: Feedback link sent post ticket closure. Responses collected and auto-tagged (positive, neutral, negative). Weekly report prepared with key highlights. Action plan created for low-rated cases. Follow-up email sent to dissatisfied customers. 🔹 Records to Maintain: Feedback Reports Action Tracker Follow-up Logs ────────────────────────────",
+    "Knowledge Base Management 🔹 Purpose: To maintain an updated self-service help portal for customers. 🔹 Scope: FAQs, Troubleshooting, Product Guides 🔹 Responsibility: Support Team: Draft articles QA Lead: Review & approve Web Admin: Publish 🔹 Procedure: Common queries identified from CRM tickets. Articles written with step-by-step solutions. Reviewed by QA and edited for clarity. Uploaded to help portal with tags and search keywords. Monthly content review and update schedule maintained. 🔹 Records to Maintain: KB Article Log Review Comments Monthly Update Report ───────────────────────────",
+    "Service Level Agreement (SLA) Monitoring 🔹 Purpose: To ensure that customer tickets are resolved within defined timeframes. 🔹 Scope: All support tickets raised. 🔹 Responsibility: CRM Tool: Track response and resolution times Support Leads: Monitor SLA breaches Management: Review monthly performance 🔹 Procedure: SLA defined for each priority (e.g., P1 = 2 hours, P2 = 4 hours). Tickets tagged and tracked in real time. SLA breach alerts sent to leads. Root cause reviewed for delays. Weekly SLA compliance report generated. 🔹 Records to Maintain: SLA Dashboard Breach Report RCA Summary",
+    "Budget Planning & Forecasting 🔹 Purpose: To plan, review, and finalize departmental budgets annually. 🔹 Scope: Applicable to all cost centers and departments. 🔹 Responsibility: Department Heads: Submit requirements Finance: Review, consolidate, approve 🔹 Procedure: Each department submits budget forecast with justification. Finance team analyzes previous spend vs projection. Review meetings with senior management. Final budget locked and published. Quarterly reviews done to compare actual vs budget. 🔹 Records to Maintain: Department budget sheets Final approved budget Quarterly review notes",
+    "Employee Reimbursement Process 🔹 Purpose: To reimburse employees for approved business expenses. 🔹 Scope: Applicable to travel, food, lodging, and approved out-of-pocket expenses. 🔹 Responsibility: Employee: Submit claim Manager: Approve Finance: Verify & reimburse 🔹 Procedure: Employee submits expense claim with receipts and approval mail. Manager reviews and signs off. Finance verifies documents and cross-checks policy limits. If valid → Amount credited in payroll or direct bank transfer. Reimbursement slip generated. 🔹 Records to Maintain: Claim form with bills Approval trail Payment records",
+    "Invoice Processing & Payment Cycle 🔹 Purpose: To define the standard process for receiving, validating, and clearing vendor invoices. 🔹 Scope: All vendor payments handled through Finance. 🔹 Responsibility: Vendor: Submit invoice Procurement: PO matching Finance: Validation & payment 🔹 Procedure: Vendor submits invoice referencing Purchase Order (PO). Procurement verifies goods/services delivered. Finance matches invoice with PO and GRN (3-way match). If verified → Payment processed as per terms (e.g., 30 days). Payment made via bank transfer/cheque. Confirmation sent to vendor with transaction details. 🔹 Records to Maintain: Invoice copy Payment voucher GRN/PO references",
+    "Monthly Payroll Processing 🔹 Purpose: To process accurate and timely salary payments to all employees. 🔹 Scope: All full-time and contract employees. 🔹 Responsibility: HR: Attendance & joining data Finance: Payroll run & disbursement 🔹 Procedure: HR shares attendance, new joiner, and separation data. Finance prepares salary sheet including deductions, bonuses, taxes. Payroll draft reviewed by HR & Finance. Final payroll authorized by CFO. Salaries credited to employee accounts via bank. Payslips shared via portal/email. 🔹 Records to Maintain: Salary register Bank transfer sheet Tax deduction summary ─────────────────────────────",
+    "Petty Cash Disbursement 🔹 Purpose: To handle small cash expenses under a defined limit. 🔹 Scope: For urgent low-value spends like stationery, courier, snacks, etc. 🔹 Responsibility: Admin/Employee: Request petty cash Finance: Issue & record 🔹 Procedure: Employee fills petty cash voucher with purpose and amount. Approved by Department Head. Finance issues cash from petty cash float. Employee submits original bill post purchase. Balance adjusted and recorded. 🔹 Records to Maintain: Petty cash vouchers Receipts Daily cash register",
+    "Attendance Regularization 🔹 Purpose: To handle attendance discrepancies or missed punches fairly. 🔹 Scope: All biometric and manual attendance systems. 🔹 Responsibility: Employee: Submit correction request Manager: Approve HR: Final update in HRMS 🔹 Procedure: Employee logs into portal → raises attendance regularization. Select date, reason, attach proof (if needed). Manager reviews and approves/rejects. HR updates attendance record. Reflects in payroll automatically. 🔹 Records to Maintain: Attendance correction forms Approvals Final updated logs",
+    "Employee Exit Process 🔹 Purpose: To manage employee separation professionally and ensure compliance. 🔹 Scope: All voluntary resignations, retirements, terminations. 🔹 Responsibility: Employee: Resignation submission Manager: Acceptance & feedback HR: Final settlement 🔹 Procedure: Employee submits resignation through HRMS. Manager reviews and accepts. HR shares exit checklist (IT, Admin clearance, Knowledge transfer). Last working day confirmed → Exit interview scheduled. HR collects ID, laptop, documents. Payroll team processes final settlement. HR disables access in systems. 🔹 Records to Maintain: Resignation form Exit clearance sheet Exit interview notes",
+    "Employee Grievance Handling 🔹 Purpose: To resolve employee complaints fairly and promptly. 🔹 Scope: All permanent and temporary employees. 🔹 Responsibility: Employee: Raise complaint HR/Grievance Officer: Investigate Leadership: Final action 🔹 Procedure: Employee submits grievance via portal/email/in person. HR acknowledges within 2 working days. HR investigates (interviews, documents). If required, grievance committee is formed. Findings and actions are documented. Final response shared with employee within 10 working days. 🔹 Records to Maintain: Complaint logs Investigation notes Action taken report",
+    "Employee Onboarding Process 🔹 Purpose: To ensure a smooth onboarding experience for all new employees. 🔹 Scope: Applicable to all full-time, part-time, and contractual hires. 🔹 Responsibility: Talent Acquisition Team: Initiate onboarding. HR Executive: Document collection, induction coordination. IT/Admin: Asset & ID provisioning. 🔹 Procedure: Offer letter accepted → Onboarding request initiated by recruiter. HR contacts new employee and shares onboarding checklist. Employee submits all required documents (ID, address proof, etc.). HR schedules Day 1 induction session. IT allocates laptop/email ID. Admin issues ID card. HR adds employee to payroll and HRMS system. Buddy assigned for first-week support. 🔹 Records to Maintain: Employee document folder (soft copy) Induction attendance sheet IT/Admin asset tracker",
+    "Leave Application Process 🔹 Purpose: To standardize the process of requesting, reviewing, and approving leaves. 🔹 Scope: All employees including interns and contract workers. 🔹 Responsibility: Employee: Raise request Reporting Manager: Approve/Reject HR: Leave tracking 🔹 Procedure: Employee logs into HR portal → fills leave form. Select leave type: Sick, Casual, Earned, etc. Enter dates and reason → Submit. Manager gets notification → approves/rejects within 2 days. HR updates leave balance in HRMS. Employee receives confirmation via email. 🔹 Records to Maintain: Leave requests (digital) Approval/rejection logs Leave balance records",
+    "Company-Wide Announcements 🔹 Purpose: To ensure consistent and timely dissemination of company-wide information. 🔹 Scope: All employees across locations and departments. 🔹 Responsibility: Internal Communication Team HR/Leadership: Content owners IT: Email delivery tools (Outlook/Intranet) 🔹 Procedure: Request for announcement received from department head or leadership. Content drafted and approved by IC + legal (if needed). Message formatted and scheduled via email or intranet. Announcement sent; delivery confirmed. Follow-up or clarification mails sent if required. 🔹 Records to Maintain: Announcement Request Log Final Mail Content Delivery Status Report",
+    "SOP 4: Employee Feedback Surveys 🔹 Purpose: To collect anonymous feedback to improve workplace policies and engagement. 🔹 Scope: All permanent employees. 🔹 Responsibility: IC & HR Team Data Analyst: Report generation 🔹 Procedure: Survey tool setup (Google Forms, Office Forms, etc.). Questions reviewed and approved by HR/Leadership. Survey shared with clear deadlines. Data collected, anonymized, and analyzed. Insights shared with leadership for action. 🔹 Records to Maintain: Survey Links Raw Feedback",
+    "🔹 Purpose: To promote company values and initiatives among employees. 🔹 Scope: All employee engagement and branding campaigns. 🔹 Responsibility: IC Team: Design and content HR: Coordinate initiatives Design Team: Visuals 🔹 Procedure: Identify campaign (e.g., Women’s Day, Ethics Week, Wellness Month). Design posters, mailers, videos. Execute campaign across multiple channels (TVs, Email, Intranet, WhatsApp groups). Track engagement (views, participation). Archive campaign assets for future use. 🔹 Records to Maintain: Campaign Plan Collaterals (images, videos, etc.) Engagement Report ─────────────────────────────",
+    "SOP 2: Internal Newsletter Creation 🔹 Purpose: To keep employees informed about organizational updates and achievements. 🔹 Scope: Monthly or quarterly internal newsletters. 🔹 Responsibility: IC Team: Collect, edit and design content Department SPOCs: Provide inputs Design Team: Layout 🔹 Procedure: Collect articles/events/photos from departments. Write/edit stories and features. Design layout using Canva/PPT/PDF templates. Get approval from HR/Leadership. Share via email, intranet, and printed bulletin boards. 🔹 Records to Maintain: Newsletter Files Approval Email Distribution Logs",
+    "SOP 3: Townhall Event Communication 🔹 Purpose: To effectively plan and communicate executive townhall sessions. 🔹 Scope: Quarterly or special leadership communication events. 🔹 Responsibility: IC Team: Planning, invitations Admin: Venue and logistics AV Team: Tech setup 🔹 Procedure: Align with leadership on townhall date and agenda. Create invitation email and calendar block. Coordinate logistics (venue, snacks, signage). Conduct session (live or virtual) and record Q&A. Send summary mail + feedback survey. 🔹 Records to Maintain: Invite Mailer Attendance Sheet Event Summary",
+    "Email ID Creation Process 🔹 Purpose: To ensure timely provisioning of official email accounts to new employees. 🔹 Scope: Applicable to all full-time and contract staff requiring email access. 🔹 Responsibility: HR: Initiate request IT: Create and share credentials 🔹 Procedure: HR sends email creation request with employee details. IT creates the account in company mail server (e.g., Microsoft 365). Assigns username as per company format (e.g., firstname.lastname@company.com). Temporary password is generated and shared securely with the employee. Email access tested. Credentials handed over with user manual/guidelines. 🔹 Records to Maintain: Email request log Credential issuance record User agreement for email usage",
+    "IT Asset Allocation (Laptop/Desktop) 🔹 Purpose: To manage the allocation of IT assets like laptops, desktops, and accessories to employees. 🔹 Scope: Applies to all employees who require company-issued IT hardware. 🔹 Responsibility: Employee: Raise asset request Manager: Approval IT Team: Allocation and tracking 🔹 Procedure: Employee raises an IT asset request through the Helpdesk or Asset Request Form. Reporting Manager reviews and approves the request. IT checks inventory and assigns an available asset. Asset handover form signed by employee. IT team updates Asset Tracker with asset tag, user name, date. Employee acknowledges receipt via email/portal. 🔹 Records to Maintain: Asset Request Forms Asset Handover Receipts Centralized IT Asset Tracker",
+    "Password Reset Process 🔹 Purpose: To define a secure method to reset passwords for email, ERP, VPN or internal systems. 🔹 Scope: All employees using company systems requiring login. 🔹 Responsibility: Employee: Raise request IT Team: Validate and reset 🔹 Procedure: Employee raises password reset request via IT Helpdesk or Portal. IT team verifies identity through registered mobile/email or HR confirmation. Resets password in relevant system. Shares temporary password through secure method (email/OTP portal). Employee updates password on next login. 🔹 Records to Maintain: Password reset request logs Approval email (if any) Ticket closure record",
+    "Software Installation Request 🔹 Purpose: To manage installation of licensed software while ensuring license compliance. 🔹 Scope: All employees requesting specialized software tools. 🔹 Responsibility: Employee: Raise request IT Team: Validate and install Procurement: License purchase (if required) 🔹 Procedure: Employee raises a request via ticketing system with software name & purpose. IT verifies availability of licenses and approval from reporting manager. If license available → Install software remotely or in person. If not available → Raise purchase request to Procurement. Update Software Inventory list with installation details. Employee signs Software Usage Acknowledgment. 🔹 Records to Maintain: Software request logs License inventory Approval & installation records",
+    "System Access Termination (Exit Employee) 🔹 Purpose: To revoke all IT system access for exiting employees. 🔹 Scope: All full-time, part-time, and contract employees leaving the company. 🔹 Responsibility: HR: Notify exit IT Team: Revoke access Admin: Collect ID/assets 🔹 Procedure: HR sends employee exit notification with last working day. On or before LWD, IT disables: Email VPN Application logins (ERP, Jira, etc.) Collect laptop & accessories (coordinate with Admin). IT confirms access removal and shares confirmation with HR. Update user status in Active Directory/IT systems as \"Inactive\". 🔹 Records to Maintain: Exit notification from HR Deactivation logs Asset return status",
+    "E-Learning Module Governance 🔹 Purpose: To manage and track online learning modules available to employees. 🔹 Scope: Internal LMS, LinkedIn Learning, Coursera, etc. 🔹 Responsibility: L&D Lead: Approve modules IT: Enable access Employees: Complete as per deadlines 🔹 Procedure: Courses assigned based on role, TNI or compliance need. Access given via LMS login. Reminders auto-triggered to pending users. Completion tracked via dashboard. Reports submitted to department heads monthly. 🔹 Records to Maintain: LMS Logs Completion Reports Feedback Forms",
+    "Onboarding Training for New Joiners 🔹 Purpose: To provide a structured orientation program to all new employees. 🔹 Scope: All new joiners across departments. 🔹 Responsibility: HR: Share joiner list L&D: Plan onboarding sessions Dept. Heads: Give functional overview 🔹 Procedure: New joiner list received from HR weekly. Onboarding training calendar created (company intro, tools, policy, culture). Functional sessions scheduled with department SPOCs. Completion report shared with HR and manager. Buddy/mentor assigned optionally. 🔹 Records to Maintain: Onboarding Checklist Attendance Tracker Trainer Slide Deck",
+    "Trainer Empanelment & Evaluation 🔹 Purpose: To select, onboard, and review trainers for internal and external sessions. 🔹 Scope: Technical, Soft skills, Leadership workshops. 🔹 Responsibility: L&D Manager: Select trainer Vendor Team (if applicable): Validate vendor QA Team: Evaluate delivery quality 🔹 Procedure: Trainer shortlisted via credentials and reference check. Trial session conducted. Approved trainer added to empanelment list. After every session → feedback scored. Low-rated trainers replaced/removed. 🔹 Records to Maintain: Trainer List Feedback Ratings Contracts/MOUs",
+    "Training Needs Identification (TNI) 🔹 Purpose: To identify skill gaps in employees and define appropriate training plans. 🔹 Scope: All functions and employees. 🔹 Responsibility: Team Leads: Submit skill gaps L&D Coordinator: Consolidate needs L&D Manager: Approve final TNI plan 🔹 Procedure: Quarterly TNI form shared to all departments. Managers fill required skillsets, performance issues. L&D compiles requests and identifies common topics. Annual/quarterly training calendar prepared. Management approval taken before rollout. 🔹 Records to Maintain: TNI Forms Training Calendar Approval Sheet",
+    "Training Program Execution 🔹 Purpose: To deliver internal or external training programs to improve employee capabilities. 🔹 Scope: Technical, behavioral, and compliance trainings. 🔹 Responsibility: L&D Coordinator: Schedule & logistics Trainers: Conduct sessions L&D Manager: Monitor attendance and feedback 🔹 Procedure: Session created in LMS or training portal. Trainer booked (internal/external). Participants notified via email/calendar invite. Attendance and training feedback captured. Certificate issued (if applicable). 🔹 Records to Maintain: Attendance Sheet Feedback Form Trainer Invoice (if external)",
+    "Contract Review & Approval 🔹 Purpose: To ensure that all external agreements are legally compliant and protect the company’s interests. 🔹 Scope: All vendor, client, partnership, and employment contracts. 🔹 Responsibility: Business Unit: Draft/initiate contract Legal Team: Review & approve Finance/Compliance: Input on clauses (if needed) 🔹 Procedure: Contract draft received from business or vendor. Legal team reviews all clauses (payment, liability, NDA, term, etc.). Changes suggested → revised copy shared with both parties. Final contract approved and digitally signed. Copy stored in central repository (SharePoint/Contract DB). 🔹 Records to Maintain: Original Draft Reviewed Contract Final Signed Copy",
+    "IP Protection & Trademark Filing 🔹 Purpose: To protect company-owned intellectual property and brand assets. 🔹 Scope: Logos, brand names, product names, designs, code, etc. 🔹 Responsibility: Product/Marketing: Submit IP details Legal Team: File with authorities Finance: Release filing fee 🔹 Procedure: Business shares asset details (logo, content, software code, etc.). Legal verifies originality and classification. Trademark or IP filing done online (govt portal). Acknowledgment and certificate tracked. Renewal monitored annually. 🔹 Records to Maintain: IP Filing Form Acknowledgment Copy IP Certificate",
+    ": Legal Notice Handling 🔹 Purpose: To manage and respond to legal notices efficiently and compliantly. 🔹 Scope: Any legal communication received from external parties. 🔹 Responsibility: Legal Head: Review and respond Concerned Department: Provide context/facts Management: Approve final response 🔹 Procedure: Legal notice received (physical or email). Logged into legal tracker. Assigned to responsible legal associate. Draft reply prepared based on facts and legal position. Final reply sent via registered post or legal email. 🔹 Records to Maintain: Notice Copy Response Draft Dispatch Proof ────────────────────────",
+    "Legal Risk Assessment 🔹 Purpose: To identify legal risks in operations and suggest preventive action. 🔹 Scope: All departments and key business activities. 🔹 Responsibility: Legal Team: Conduct assessment Business Unit: Share process flow/data Compliance: Coordinate where needed 🔹 Procedure: Department-wise legal audit planned annually. Policies, contracts, and practices reviewed. Legal risk register updated with high/medium/low items. Preventive actions shared to departments. Follow-up review done after 3–6 months. 🔹 Records to Maintain: Legal Risk Register Audit Checklist Closure Report ─────────────────────────────",
+    "Litigation Management 🔹 Purpose: To track and manage ongoing court cases or legal disputes. 🔹 Scope: All active or potential legal matters involving the company. 🔹 Responsibility: Legal Counsel: Represent company Business Team: Support with facts/evidence Management: Approve legal strategy 🔹 Procedure: All ongoing cases listed in litigation register. Case briefs and lawyer engagement documented. Hearing dates tracked in calendar. Case updates shared to stakeholders after each hearing. Closed case files archived. 🔹 Records to Maintain: Litigation Register Lawyer Contracts Hearing Notes",
+    "Brand Asset Governance 🔹 Purpose: To ensure consistent usage of brand assets (logo, fonts, templates, etc.) 🔹 Scope: All internal/external branding activities. 🔹 Responsibility: Brand Manager: Owns brand guidelines Design Team: Delivers approved creatives All Departments: Follow standards 🔹 Procedure: All brand assets stored in central repository. Usage guidelines circulated to all departments. Before external release, design reviewed by Brand Manager. Improper usage reported → correction initiated. Brand guideline reviewed annually. 🔹 Records to Maintain: Brand Guidelines Asset Repository Link Design Review Sheet ─────────────────────────────",
+    "Campaign Planning & Execution 🔹 Purpose: To plan, execute, and monitor marketing campaigns effectively. 🔹 Scope: Digital, offline, email, product launch, seasonal campaigns. 🔹 Responsibility: Marketing Manager: Plan & approve Digital Team: Execute campaign Content Team: Provide creatives 🔹 Procedure: Campaign objective defined (e.g., leads, traffic, awareness). Budget finalized and timeline created. Content and creative assets developed and reviewed. Campaign launched on platforms (social media, ads, email). Performance monitored daily. Report shared after campaign closure. 🔹 Records to Maintain: Campaign Brief Document Content Approvals Performance Dashboard ─────────────────────────────",
+    "Event & Webinar Management 🔹 Purpose: To organize in-person and virtual events that align with marketing goals. 🔹 Scope: Internal webinars, external client events, product demos. 🔹 Responsibility: Event Coordinator: Setup Content & Design Team: Support Marketing Manager: Approvals 🔹 Procedure: Objective and audience defined. Platform/vendor identified (Zoom, MS Teams, hotel, etc.). Invitations sent; registration tracked. Agenda, slides, speakers finalized. Event conducted → feedback taken. Report submitted post-event. 🔹 Records to Maintain: Event Brief Participant List Feedback Summary",
+    "Lead Generation via Digital Channels 🔹 Purpose: To generate qualified leads through paid ads, landing pages, and SEO. 🔹 Scope: Google Ads, Facebook/LinkedIn Ads, SEO pages, gated content. 🔹 Responsibility: Digital Marketing Analyst: Execute & monitor Content Writer: Copywriting Sales Team: Lead follow-up 🔹 Procedure: Landing page with CTA prepared & tested. Target audience defined → Ads launched on chosen platforms. Leads captured via forms → stored in CRM. Marketing qualifies (MQL) and assigns to sales team. Daily tracking and reporting. 🔹 Records to Maintain: Lead Funnel Sheet MQL/SQL Tracker Ad Spend Logs",
+    "Social Media Content Management 🔹 Purpose: To create, schedule, and monitor content on official social media channels. 🔹 Scope: LinkedIn, Instagram, Twitter (X), Facebook, YouTube, etc. 🔹 Responsibility: Social Media Lead: Content calendar Design Team: Creatives Marketing Head: Final approval 🔹 Procedure: Monthly content calendar prepared by 25th of each month. Posts drafted, hashtags added, and visuals created. Final posts reviewed and approved. Scheduled via tool (e.g., Buffer, Hootsuite). Engagement monitored and monthly summary prepared. 🔹 Records to Maintain: Social Media Calendar Post Approval Sheet Engagement Metrics",
+    "Daily Task Scheduling & Monitoring 🔹 Purpose: To ensure all operational activities are scheduled and completed on time. 🔹 Scope: Applies to all daily deliverables, SLAs, and operational teams. 🔹 Responsibility: Operations Lead: Planning & tracking Team Members: Task execution Quality/PMO: Review performance 🔹 Procedure: Daily tasks listed in task tracker / project tool (e.g., Jira, Asana). Tasks assigned to team members with deadlines. Daily stand-up calls conducted to monitor progress. Bottlenecks or escalations discussed with manager. End-of-day report generated and shared with stakeholders. 🔹 Records to Maintain: Daily Task Sheet Stand-up Minutes Performance Dashboard",
+    "Process Documentation & Version Control 🔹 Purpose: To maintain up-to-date and version-controlled process documents. 🔹 Scope: All SOPs, work instructions, checklists used by operations. 🔹 Responsibility: Ops SME: Draft or update QA/Process Excellence: Review Operations Head: Approve 🔹 Procedure: New or updated SOP created using company-approved template. Reviewed by QA/Process team. Final version saved with version number and approval date. Old version archived in version control folder. Team informed of updated process. 🔹 Records to Maintain: SOP Tracker Version History Sheet Approved Templates",
+    "Process Escalation Matrix 🔹 Purpose: To define standard path to escalate issues based on severity and impact. 🔹 Scope: Applies to internal system issues, client queries, and delivery bottlenecks. 🔹 Responsibility: Team: Identify issue Lead: First escalation Ops Manager/Client SPOC: Final point 🔹 Procedure: Employee identifies critical issue (missed TAT, client delay, etc). Logs issue in escalation tracker with time and description. Escalated to lead → if unresolved in 1 hour → escalated to next level. All updates recorded until issue is closed. Root cause analysis documented. 🔹 Records to Maintain: Escalation Matrix Incident Log RCA Tracker",
+    "Shift Handover & Transition 🔹 Purpose: To ensure smooth shift-wise handover of work without errors or misses. 🔹 Scope: Applicable to 24x7 support teams or multi-shift operations. 🔹 Responsibility: Shift Lead: Handover report Incoming Shift: Acknowledge Operations Manager: Audit 🔹 Procedure: Outgoing shift prepares shift summary (pending, completed tasks). Issues/escalations documented. Incoming shift verifies and acknowledges handover. If escalation required → Informed to manager. Report stored in shared drive or tool. 🔹 Records to Maintain: Shift Handover Log Escalation Sheet Daily Ops Summary ─────────────────────────────",
+    "SLA Tracking & Client Reporting 🔹 Purpose: To monitor Service Level Agreements (SLAs) and send timely reports to clients. 🔹 Scope: All client-facing operational metrics and reporting deliverables. 🔹 Responsibility: Ops Team: Track metrics Reporting SPOC: Generate reports Account Manager: Share with client 🔹 Procedure: All SLA parameters (e.g., TAT, Accuracy) tracked daily. Weekly/Monthly report prepared with charts and summaries. Reviewed by team lead before client submission. Report sent to client within agreed timeline. Deviations highlighted with corrective actions. 🔹 Records to Maintain: SLA Report Sheet Client Submission Log Escalation Register",
+    "Final Settlement (F&F) 🔹 Purpose: To clear dues and settle salary of employees exiting the company. 🔹 Scope: All employees who resign, retire, or are terminated. 🔹 Responsibility: HR: Exit formalities Payroll: Prepare F&F Finance: Approve payment 🔹 Procedure: HR initiates exit checklist after notice period. Payroll calculates notice pay, leave encashment, bonuses, recoveries. F&F statement prepared and shared with employee. Employee signs off. Payment done within 15 days of LWD (last working day). 🔹 Records to Maintain: F&F Statement Exit Checklist Payment Confirmation",
+    "Income Tax & TDS Deduction 🔹 Purpose: To deduct correct TDS from employee salaries based on tax regime. 🔹 Scope: All taxable employees. 🔹 Responsibility: Payroll Team: Calculate and deduct TDS Employees: Submit investment proofs Finance: Deposit TDS to govt 🔹 Procedure: Employees declare tax-saving investments at year start. Monthly TDS deducted based on declaration. Form 16 generated after FY. TDS deposited to government portal by 7th of next month. Quarterly TDS returns filed. 🔹 Records to Maintain: TDS Calculation Sheet Proof Submission Log TDS Challan Receipts",
+    "SOP 1: Monthly Payroll Processing 🔹 Purpose: To ensure accurate and timely salary disbursement to employees. 🔹 Scope: All full-time, part-time, and contractual employees. 🔹 Responsibility: Payroll Team: Process salaries HR: Provide inputs (LOP, attendance, new joinees, exits) Finance: Transfer funds 🔹 Procedure: Collect attendance, LOP, overtime, and final settlement inputs from HR. Validate data and upload to payroll system. Review deductions (PF, ESI, TDS, loans, etc.). Salary register generated and verified. Finance transfers salary on payday. 🔹 Records to Maintain: Salary Register Payroll Inputs Sheet Bank Transfer Proof",
+    "SOP 4: Payroll Compliance & Statutory Filing 🔹 Purpose: To ensure compliance with statutory payroll regulations. 🔹 Scope: PF, ESI, PT, LWF, and other contributions. 🔹 Responsibility: Payroll Team: Calculate and prepare challans Compliance Officer: File reports 🔹 Procedure: Monthly contributions calculated for PF, ESI, PT, etc. Challans generated and paid before due dates. Monthly/quarterly filings done on govt portals. Audits and inspections managed with support docs. 🔹 Records to Maintain: ECR (PF) File ESI Report Statutory Payment Receipts",
+    "Payroll Query Management 🔹 Purpose: To handle employee queries related to salary, tax, PF, etc. 🔹 Scope: All employees across locations. 🔹 Responsibility: Payroll Helpdesk HR Coordinator (location-specific) 🔹 Procedure: Queries received via email or HRMS portal. Logged in payroll query tracker. Response provided within 48 hours. Complex cases escalated to senior payroll officer. Query status updated and closed. 🔹 Records to Maintain: Query Tracker Response Logs Escalation Report",
+    "Annual Vendor Evaluation 🔹 Purpose: To assess vendor performance annually based on delivery, quality, and service. 🔹 Scope: All vendors on the Approved Vendor List. 🔹 Responsibility: Procurement: Evaluation Stakeholders: Feedback Finance: Payment compliance check 🔹 Procedure: Procurement collects performance data: on-time delivery, product quality, support. Stakeholder feedback collected via standard evaluation form. Vendors rated on scale (e.g., 1–5). Non-performing vendors flagged or removed. Evaluation summary documented. 🔹 Records to Maintain: Vendor Evaluation Form Performance Summary Decision Report",
+    "Emergency Procurement 🔹 Purpose: To enable urgent procurement in case of critical equipment failure or emergencies. 🔹 Scope: Applicable only for urgent and essential needs. 🔹 Responsibility: Requesting Manager: Justify urgency Procurement Head: Approve exception Finance: Budget validation 🔹 Procedure: Manager submits Emergency Purchase Note with justification. Procurement bypasses normal bidding → uses pre-approved vendor. Approval from HOD and Finance Head obtained. PO raised immediately. Delivery tracked and documented. Regularize process after emergency. 🔹 Records to Maintain: Emergency Purchase Justification Fast-track PO Delivery records",
+    "Goods Receipt & Inspection Process 🔹 Purpose: To ensure goods received match the PO and are in acceptable condition. 🔹 Scope: All incoming physical goods purchased through Procurement. 🔹 Responsibility: Stores/Admin: Receive goods Requesting Department: Inspect Procurement: Update status 🔹 Procedure: Vendor delivers goods → Stores verifies quantity & condition. Requesting department inspects functionality/specifications. Goods Received Note (GRN) prepared and signed. Discrepancies reported to Procurement. Procurement updates ERP system. GRN submitted to Finance for payment. 🔹 Records to Maintain: GRN copies Inspection report Discrepancy note (if any)",
+    "Purchase Requisition to Purchase Order Process 🔹 Purpose: To standardize how goods/services are requested and procured. 🔹 Scope: Applicable to all departments requesting purchases through Procurement. 🔹 Responsibility: Requesting Department: Raise requisition Procurement Team: Process PO Finance: Budget approval 🔹 Procedure: Department raises Purchase Requisition (PR) in ERP system. Manager approves the PR. Procurement verifies details and gets budget approval from Finance. RFQ (Request for Quotation) sent to 3 vendors. After vendor selection → Purchase Order (PO) is generated. PO sent to vendor. Delivery timeline tracked. 🔹 Records to Maintain: PR/PO forms Vendor quotations Approval emails",
+    "Vendor Registration & Onboarding 🔹 Purpose: To formally assess and register new vendors. 🔹 Scope: All new vendors supplying goods/services. 🔹 Responsibility: Procurement: Collect documents, verify Finance: Validate bank & tax details Legal: Review agreements 🔹 Procedure: Vendor submits registration form with documents (PAN, GST, bank proof). Procurement verifies credentials and business type. Legal team checks NDA or contract terms. Finance team verifies bank & tax information. Once cleared, vendor is added to Approved Vendor List in ERP. Welcome email sent to vendor. 🔹 Records to Maintain: Vendor registration form KYC documents Approval workflow record",
+    "Calibration Sessions 🔹 Purpose: To ensure consistency in audit ratings across different QA analysts and Ops teams. 🔹 Scope: QA Team, Operations, Trainers. 🔹 Responsibility: QA Lead: Schedule & facilitate Ops Lead: Participate Trainers: Clarify process queries 🔹 Procedure: QA selects audit samples (calls, cases, tickets). Shared with Ops & QA team members for review. All score independently → results discussed in meeting. Differences resolved, and final rating finalized. Session summary documented. 🔹 Records to Maintain: Calibration Sample Set Session Minutes Final Ratings Comparison ───────────────────────",
+    "Error Categorization & Root Cause Analysis (RCA) 🔹 Purpose: To analyze quality errors and suggest corrective measures to reduce repeat issues. 🔹 Scope: Applicable to all quality failures and escalations. 🔹 Responsibility: QA Analyst: Record and classify errors Ops Lead: Perform RCA QA Head: Approve actions 🔹 Procedure: QA tracks all critical & repeat errors. Errors grouped by type (Data entry, TAT miss, Soft skills, etc.). RCA form filled with issue description, root cause, and proposed fix. Review meeting conducted monthly. Training/process change initiated if needed. 🔹 Records to Maintain: Error Log Sheet RCA Report Corrective Action Tracker",
+    "Quality Audit Process 🔹 Purpose: To evaluate process adherence and identify improvement areas through regular audits. 🔹 Scope: Applies to all operational and support functions. 🔹 Responsibility: QA Analyst: Audit execution Team Lead: Input/support QA Manager: Review findings 🔹 Procedure: QA team prepares monthly audit plan (processes & dates). Random sample selected (based on % criteria). QA conducts audit → checklist-based review. Audit findings documented with severity score. Report shared with concerned team for action. Closure verified in next audit cycle. 🔹 Records to Maintain: Audit Checklist Audit Scorecard Action Closure Tracker",
+    "Quality Policy Review & Revision 🔹 Purpose: To ensure quality framework remains aligned to business needs and customer expectations. 🔹 Scope: All departments using QA monitoring. 🔹 Responsibility: QA Head: Initiate review Process Excellence: Provide inputs Management: Final sign-off 🔹 Procedure: QA Head initiates annual review of quality policy. Inputs taken from Operations, Clients, and Trainers. Proposed updates documented and circulated. Final draft approved by leadership. Updated version shared with teams and uploaded to repository. 🔹 Records to Maintain: Policy Versions Review Notes Approval Mails",
+    "Quality Scorecard Publishing 🔹 Purpose: To track and share performance metrics of individuals/teams regularly. 🔹 Scope: Customer service, back office, operations teams. 🔹 Responsibility: QA Team: Compile data Leads: Acknowledge and improve Ops Head: Monitor trends 🔹 Procedure: QA records accuracy % for each employee weekly/monthly. Common errors classified into categories. Scorecard includes accuracy %, error count, top issues. Final version published to Ops leads and HR. Feedback loop for performance improvement initiated. 🔹 Records to Maintain: Scorecard File Historical Trends Sheet Error Category Logs",
+    "Candidate Sourcing & Screening 🔹 Purpose: To source suitable candidates and conduct initial profile screening. 🔹 Scope: All open job positions. 🔹 Responsibility: Recruiter: Source and screen Hiring Manager: Review shortlist External Agencies: If engaged 🔹 Procedure: JD published on company portal, job boards, LinkedIn, etc. Recruiter screens resumes based on JD match. Initial telephonic screening for interest, salary, notice period. Shortlist shared with Hiring Manager. Tracker updated with status. 🔹 Records to Maintain: Candidate Screening Sheet Shortlist Tracker JD Postings",
+    "📄 SOP 3: Interview Coordination 🔹 Purpose: To manage end-to-end interview scheduling, communication, and feedback. 🔹 Scope: All candidates shortlisted for interviews. 🔹 Responsibility: Recruiter: Schedule interviews Panel: Attend and provide feedback Candidate Experience SPOC: Communicate updates 🔹 Procedure: Interview slots collected from panel. Candidate informed of date/time/medium (in-person/Zoom/MS Teams). Calendar invites sent with resume + JD. Feedback form shared post-interview. Final scores submitted for decision. 🔹 Records to Maintain: Interview Schedule Tracker Feedback Forms Interview Attendance Log",
+    "Job Requisition Approval 🔹 Purpose: To initiate hiring by receiving necessary approvals for new or replacement positions. 🔹 Scope: All departments requesting new hires. 🔹 Responsibility: Hiring Manager: Raise requisition HRBP: Validate Department Head: Approve Finance: Budget confirmation 🔹 Procedure: Hiring Manager fills job requisition form (JR Form) with role details. HRBP checks job level, salary band, and role justification. Department Head approves the request. Finance confirms headcount budget. Final approval logged in ATS (Applicant Tracking System). 🔹 Records to Maintain: JR Form Approval Trail Budget Confirmation Email",
+    "Offer Rollout & Acceptance 🔹 Purpose: To issue offers and confirm acceptance formally. 🔹 Scope: All selected candidates. 🔹 Responsibility: Recruiter: Prepare offer Compensation Team: Validate salary HR Head: Approve final offer 🔹 Procedure: CTC approval received from HR/Finance. Offer letter generated from HRMS system. Sent via email with joining date and document checklist. Candidate response tracked. Acceptance recorded and onboarding triggered. 🔹 Records to Maintain: Offer Letter Approval Sheet Offer Acceptance Mail",
+    "Recruitment MIS & Reporting 🔹 Purpose: To report hiring progress, status, and open positions to management. 🔹 Scope: Monthly, quarterly, and ad-hoc reports. 🔹 Responsibility: TA Lead: Generate reports MIS Analyst: Maintain dashboards HR Head: Present to management 🔹 Procedure: Data collected from ATS and Excel trackers. Metrics prepared: Open Reqs, Hires, TAT, Offer Dropouts, etc. Dashboards updated weekly. Summary shared with HR Head. Reports submitted in HR Review meetings. 🔹 Records to Maintain: Recruitment Dashboard Weekly Hiring Summary TAT (Turnaround Time) Report Recruitment MIS & Reporting 🔹 Purpose: To report hiring progress, status, and open positions to management. 🔹 Scope: Monthly, quarterly, and ad-hoc reports. 🔹 Responsibility: TA Lead: Generate reports MIS Analyst: Maintain dashboards HR Head: Present to management 🔹 Procedure: Data collected from ATS and Excel trackers. Metrics prepared: Open Reqs, Hires, TAT, Offer Dropouts, etc. Dashboards updated weekly. Summary shared with HR Head. Reports submitted in HR Review meetings. 🔹 Records to Maintain: Recruitment Dashboard Weekly Hiring Summary TAT (Turnaround Time) Report 🔹 Purpose: To report hiring progress, status, and open positions to management. 🔹 Scope: Monthly, quarterly, and ad-hoc reports. 🔹 Responsibility: TA Lead: Generate reports MIS Analyst: Maintain dashboards HR Head: Present to management 🔹 Procedure: Data collected from ATS and Excel trackers. Metrics prepared: Open Reqs, Hires, TAT, Offer Dropouts, etc. Dashboards updated weekly. Summary shared with HR Head. Reports submitted in HR Review meetings. 🔹 Records to Maintain: Recruitment Dashboard Weekly Hiring Summary TAT (Turnaround Time) Report",
+    "Internal Audit Process 🔹 Purpose: To evaluate internal controls and ensure policy compliance. 🔹 Scope: Applies to Finance, Procurement, IT, HR, and Operations. 🔹 Responsibility: Audit Team: Plan and conduct Department Heads: Provide data Risk & Compliance Head: Review findings 🔹 Procedure: Annual audit calendar prepared. Auditors collect SOPs, logs, records for review. Issues categorized as major/minor observations. Corrective Action Plan (CAP) shared with department. Follow-up audit in 30–60 days. 🔹 Records to Maintain: Audit Plan Audit Observation Sheet Corrective Action Reports ─────────────────────────────",
+    "Policy Awareness & Acknowledgement 🔹 Purpose: To ensure all employees are aware of key organizational policies and accept them. 🔹 Scope: Code of Conduct, IT Policy, Data Privacy, Anti-Bribery, etc. 🔹 Responsibility: HR: Onboarding policy training Compliance Team: Maintain record Employees: Acknowledge 🔹 Procedure: Policies stored in a central policy portal or SharePoint. Employees required to read and digitally sign every policy. Automated reminders sent if not signed. Annual refresh & training conducted. Non-compliance escalated to reporting manager. 🔹 Records to Maintain: Policy Sign-off Sheet Training Attendance Email Reminder Logs",
+    "Regulatory Compliance Monitoring 🔹 Purpose: To ensure the organization follows all legal and industry regulations. 🔹 Scope: All functions covered under external laws or internal audit policies. 🔹 Responsibility: Compliance Officer: Track & update laws All Dept. Leads: Ensure execution Legal Team: Interpret law 🔹 Procedure: Maintain regulation tracker by domain (IT Act, GST, GDPR, etc.). Monthly checklists run to ensure compliance (tax filings, audit logs, etc.). Any deviation/escalation logged. Quarterly compliance report submitted to management. In case of change in regulation → teams updated via mail/training. 🔹 Records to Maintain: Regulation Tracker Monthly Compliance Log Audit Trail Reports",
+    "Risk Identification & Assessment 🔹 Purpose: To proactively identify and assess potential risks that may affect the organization’s operations, finance, data, or reputation. 🔹 Scope: Applies to all departments and business units. 🔹 Responsibility: Department Heads: Report risks Risk Officer: Assess and rate risks Compliance Head: Approve final risk register 🔹 Procedure: Risk Identification Form shared quarterly to all departments. Risks collected → categorized (financial, legal, IT, etc.). Risk scores calculated (Impact × Likelihood). Top risks recorded in Risk Register. Register shared with management & mitigation plans defined. 🔹 Records to Maintain: Risk Identification Forms Risk Register Mitigation Tracker",
+    "Whistleblower Policy Implementation 🔹 Purpose: To allow employees to confidentially report unethical behavior or violations. 🔹 Scope: All full-time, contract, and vendor staff. 🔹 Responsibility: Compliance Officer: Handle reports HR: Support investigation Management: Take decisions 🔹 Procedure: Anonymous reporting channel (email/portal) maintained. Complaints routed to compliance desk. Preliminary review conducted within 7 days. If valid → investigation initiated with HR/legal. Final decision recorded and closed confidentially. 🔹 Records to Maintain: Complaint Register Investigation Report Closure Summary",
+    "CCTV Monitoring & Storage 🔹 Purpose: To ensure 24x7 surveillance and secure storage of CCTV footage. 🔹 Scope: All office entrances, sensitive areas, server rooms, parking. 🔹 Responsibility: Security: Live monitoring IT: Storage and retrieval Admin: Incident escalation 🔹 Procedure: CCTV feeds monitored 24/7 by security. Monthly check on camera health and angles. All footage auto-recorded and retained for 90 days. Any suspicious activity noted and escalated to Admin & HR. Footage shared only with authorized management. 🔹 Records to Maintain: Incident report Access request log Camera maintenance log",
+    "Emergency Evacuation Procedure 🔹 Purpose: To ensure safe evacuation of all employees during fire, earthquake, or emergency. 🔹 Scope: All staff, visitors, and on-site personnel. 🔹 Responsibility: Security: Lead evacuation Fire Marshals: Assist Admin: Coordinate with external teams 🔹 Procedure: On alarm, Security announces evacuation over PA system. Floor Marshals assist employees to nearest exit. Lifts avoided; staircases used. Assembly at emergency zone. Headcount done; any missing person reported. Fire team or emergency services contacted if needed. 🔹 Records to Maintain: Fire drill report Evacuation map Attendance checklist ───────────────────────────",
+    "Employee Entry & Exit Control 🔹 Purpose: To ensure only authorized employees enter/exit office premises. 🔹 Scope: All full-time, contract, and temporary employees. 🔹 Responsibility: Security Team: ID check & gate control Admin: Maintain employee access list HR: Share joining/leaving info 🔹 Procedure: Security checks valid ID card at gate. Entry registered in logbook/biometric. For exit, random checks and bag scan done (as per policy). For ex-employees, access revoked on last working day. Any ID misuse reported to Admin immediately. 🔹 Records to Maintain: Entry/exit logs Access list Incident reports (if any)",
+    ": Incident Reporting & Investigation 🔹 Purpose: To report and investigate security breaches, theft, or misconduct. 🔹 Scope: All internal and external incidents affecting office security. 🔹 Responsibility: Security Officer: Log and report Admin/HR: Investigation Legal: If required 🔹 Procedure: Security logs incident in Incident Register. CCTV reviewed, statements collected. Report shared with Admin and HR. Investigation initiated within 24 hours. Corrective action taken — warning, fine, policy update. Final report archived for audit. 🔹 Records to Maintain: Incident Register Investigation notes Action taken record",
+    "Visitor Management & Escorting 🔹 Purpose: To manage and monitor all visitors entering company premises. 🔹 Scope: Clients, vendors, auditors, delivery persons, etc. 🔹 Responsibility: Security: Verification & pass issue Host: Escort responsibility Admin: Visitor record archive 🔹 Procedure: Visitor arrives and shares valid ID proof. Details logged in Visitor Register / digital app. Host is contacted for approval. Visitor issued a temporary pass and escorted inside. On exit, pass collected and exit time recorded. 🔹 Records to Maintain: Visitor Register ID proof copies (if required) Visitor movement log"
+  ],
+  "metadatas": [
+    {
+      "source": "basic.py",
+      "chunk": 0
+    },
+    {
+      "source": "demo.py",
+      "chunk": 0
+    },
+    {
+      "source": "error_log.txt",
+      "chunk": 0
+    },
+    {
+      "source": "error_log.txt",
+      "chunk": 1
+    },
+    {
+      "source": "error_log.txt",
+      "chunk": 2
+    },
+    {
+      "source": "sop_search.py",
+      "chunk": 0
+    },
+    {
+      "source": ".vscode\\settings.json",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\ADmin\\Courier.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\ADmin\\Facility Maintenance Request.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\ADmin\\Office Access.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\ADmin\\Travel Booking.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\ADmin\\Visitor Management Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Business diaster\\Alternate Workspace Activation.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Business diaster\\BCP.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Business diaster\\Business Continuity Plan.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Business diaster\\Crisis Communication Protocol.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Business diaster\\Disaster Recovery.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Customer\\complint escalation process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Customer\\Customer Query Handlin.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Customer\\Feedback Collection.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Customer\\Knowledge Base Management.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Customer\\Service Level Agreement.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Finance\\Budget Planning.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Finance\\Employee Reimbursement Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Finance\\Invoice Processing.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Finance\\Monthly Payroll Processing.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Finance\\Petty Cash Disbursement.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Hr\\Attendance Regularization.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Hr\\Employee Exit Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Hr\\Employee Grievance Handling.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Hr\\Employee Onboarding Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Hr\\Leave Application Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\intercmmunication\\Company-Wide Announcements.text.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\intercmmunication\\Employee Feedback Surveys.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\intercmmunication\\Internal Branding & Campaigns.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\intercmmunication\\internalnewsletter.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\intercmmunication\\Townhall Event Communication.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\IT\\Email ID Creation Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\IT\\IT Asset Allocation.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\IT\\Password Reset Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\IT\\Software Installation Request.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\IT\\System Access Termination.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\learning and develpment\\E.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\learning and develpment\\Onboarding Training for New Joiners.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\learning and develpment\\Trainer Empanelment.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\learning and develpment\\Training Needs Identification.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\learning and develpment\\Training Program Execution.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Legal\\Contract Review.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Legal\\IP Protection.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Legal\\Legal Notice Handling.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Legal\\Legal Risk Assessment.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Legal\\Litigation Management.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Marketing\\Brand Asset Governance.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Marketing\\Campaign Planning.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Marketing\\Event.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Marketing\\Lead Generation via Digital Channels.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Marketing\\Social Media Content Management.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\operations\\Daily Task Scheduling & Monitoring.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\operations\\Process Documentation.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\operations\\Process Escalation Matrix.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\operations\\Shift Handover.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\operations\\SLA Tracking.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Payroll\\Final Settlement (F&F).docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Payroll\\Income Tax & TDS Deduction.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Payroll\\Monthly Payroll Processing.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Payroll\\Payroll Compliance & Statutory Filing.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Payroll\\Payroll Query Management.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Procurement\\Annual Vendor Evaluation.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Procurement\\Emergency Procurement.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Procurement\\Goods Receipt.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Procurement\\Purchase Requisition to Purchase Order Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Procurement\\Vendor Registration.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Quality\\Calibration Sessions.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Quality\\Error Categorization.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Quality\\Quality Audit Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Quality\\Quality Policy Review.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Quality\\Quality Scorecard Publishing.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Recuitment\\Candidate Sourcing & Screening.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Recuitment\\Interview Coordination.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Recuitment\\Job Requisition Approval.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Recuitment\\Offer Rollout & Acceptance.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Recuitment\\Recruitment MIS & Reporting.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Risk\\Internal Audit Process.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Risk\\Policy Awareness.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Risk\\Regulatory Compliance Monitoring.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Risk\\Risk Identification.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Risk\\Whistleblower Policy Implementation.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Security\\CCTV Monitoring.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Security\\Emergency Evacuation Procedure.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Security\\Employee Entry.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Security\\Incident Reporting.docx",
+      "chunk": 0
+    },
+    {
+      "source": "input_docs\\Security\\Visitor Management.docx",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\ADmin\\Courier.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\ADmin\\Facility Maintenance Request.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\ADmin\\Office Access.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\ADmin\\Travel Booking.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\ADmin\\Visitor Management Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Business diaster\\Alternate Workspace Activation.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Business diaster\\BCP.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Business diaster\\Business Continuity Plan.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Business diaster\\Crisis Communication Protocol.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Business diaster\\Disaster Recovery.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Customer\\complint escalation process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Customer\\Customer Query Handlin.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Customer\\Feedback Collection.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Customer\\Knowledge Base Management.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Customer\\Service Level Agreement.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Finance\\Budget Planning.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Finance\\Employee Reimbursement Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Finance\\Invoice Processing.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Finance\\Monthly Payroll Processing.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Finance\\Petty Cash Disbursement.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Hr\\Attendance Regularization.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Hr\\Employee Exit Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Hr\\Employee Grievance Handling.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Hr\\Employee Onboarding Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Hr\\Leave Application Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\intercmmunication\\Company-Wide Announcements.text.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\intercmmunication\\Employee Feedback Surveys.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\intercmmunication\\Internal Branding & Campaigns.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\intercmmunication\\internalnewsletter.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\intercmmunication\\Townhall Event Communication.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\IT\\Email ID Creation Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\IT\\IT Asset Allocation.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\IT\\Password Reset Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\IT\\Software Installation Request.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\IT\\System Access Termination.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\learning and develpment\\E.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\learning and develpment\\Onboarding Training for New Joiners.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\learning and develpment\\Trainer Empanelment.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\learning and develpment\\Training Needs Identification.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\learning and develpment\\Training Program Execution.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Legal\\Contract Review.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Legal\\IP Protection.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Legal\\Legal Notice Handling.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Legal\\Legal Risk Assessment.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Legal\\Litigation Management.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Marketing\\Brand Asset Governance.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Marketing\\Campaign Planning.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Marketing\\Event.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Marketing\\Lead Generation via Digital Channels.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Marketing\\Social Media Content Management.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\operations\\Daily Task Scheduling & Monitoring.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\operations\\Process Documentation.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\operations\\Process Escalation Matrix.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\operations\\Shift Handover.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\operations\\SLA Tracking.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Payroll\\Final Settlement (F&F).txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Payroll\\Income Tax & TDS Deduction.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Payroll\\Monthly Payroll Processing.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Payroll\\Payroll Compliance & Statutory Filing.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Payroll\\Payroll Query Management.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Procurement\\Annual Vendor Evaluation.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Procurement\\Emergency Procurement.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Procurement\\Goods Receipt.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Procurement\\Purchase Requisition to Purchase Order Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Procurement\\Vendor Registration.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Quality\\Calibration Sessions.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Quality\\Error Categorization.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Quality\\Quality Audit Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Quality\\Quality Policy Review.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Quality\\Quality Scorecard Publishing.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Recuitment\\Candidate Sourcing & Screening.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Recuitment\\Interview Coordination.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Recuitment\\Job Requisition Approval.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Recuitment\\Offer Rollout & Acceptance.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Recuitment\\Recruitment MIS & Reporting.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Risk\\Internal Audit Process.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Risk\\Policy Awareness.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Risk\\Regulatory Compliance Monitoring.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Risk\\Risk Identification.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Risk\\Whistleblower Policy Implementation.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Security\\CCTV Monitoring.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Security\\Emergency Evacuation Procedure.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Security\\Employee Entry.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Security\\Incident Reporting.txt",
+      "chunk": 0
+    },
+    {
+      "source": "output_docs\\Security\\Visitor Management.txt",
+      "chunk": 0
+    }
+  ]
+}

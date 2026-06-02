@@ -1,0 +1,21 @@
+Expense Claim Process
+Purpose:
+To reimburse employees for business expenditures in a transparent and policy-compliant manner, ensuring financial accountability.
+
+Scope:
+Applies to all employees incurring approved business-related expenses for travel, meals, accommodation, equipment, or miscellaneous work-related needs.
+
+Procedure:
+1. Employee submits an Expense Claim Form along with receipts and supporting documents.
+2. Manager reviews the business purpose and approves or seeks clarification.
+3. Finance verifies receipts, policy compliance, and approval hierarchy.
+4. Approved claims are reimbursed via payroll or direct bank transfer.
+5. Employee is notified of claim approval or rejection with remarks.
+6. Disallowed expenses are communicated along with the reason.
+
+Records:
+- Expense Claim Form
+- Receipts and Supporting Bills
+- Manager Approval Record
+- Finance Verification Log
+- Reimbursement Confirmation

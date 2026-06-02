@@ -1,0 +1,21 @@
+Petty Cash SOP
+Purpose:
+To outline the guidelines for requesting, issuing, and recording petty cash used for small operational expenses.
+
+Scope:
+This SOP applies to all employees and the finance/admin staff responsible for handling petty cash.
+
+Procedure:
+1. Employee submits a Petty Cash Request with justification and estimated amount.
+2. Admin/Finance reviews the request and approves it based on necessity.
+3. Approved petty cash is disbursed to the employee.
+4. Employee submits receipts and unused balance after purchase.
+5. Finance verifies receipts and reconciles the petty cash entry.
+6. Petty Cash Register is updated with details of issue, expense, and settlement.
+
+Records:
+- Petty Cash Request Form
+- Manager/Admin Approval Record
+- Receipts/Expense Bills
+- Petty Cash Register Entry
+- Settlement Acknowledgement

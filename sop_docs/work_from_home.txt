@@ -1,0 +1,19 @@
+Work From Home Policy
+Purpose:
+To define guidelines and expectations for employees working remotely.
+
+Scope:
+Applies to all employees approved for part-time or full-time remote work.
+
+Procedure:
+1. Employee submits a Work-From-Home (WFH) request.
+2. Manager reviews eligibility and approves the request.
+3. IT ensures system access, VPN, and tools availability.
+4. Employee follows daily reporting, availability, and productivity standards.
+5. WFH arrangement is reviewed periodically by the manager.
+
+Records:
+- WFH Request Form
+- Manager Approval Note
+- IT Access Log
+- Weekly Productivity/Status Reports

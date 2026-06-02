@@ -1,0 +1,21 @@
+IT Access Request
+Purpose:
+To define a secure and standardized process for granting, modifying, and revoking access to IT systems, applications, and resources.
+
+Scope:
+Applies to all employees, interns, and contractors requiring system access for their work.
+
+Procedure:
+1. Manager submits an IT Access Request specifying required systems and access levels.
+2. IT verifies role-based access eligibility and security compliance.
+3. User accounts, credentials, and access permissions are created.
+4. Employee signs an IT Usage and Data Security Agreement.
+5. IT logs access details and activates monitoring.
+6. Access is reviewed periodically and modified or revoked as needed.
+
+Records:
+- IT Access Request Form
+- Manager Approval
+- Access Assignment Log
+- IT Usage Agreement
+- Access Review Records

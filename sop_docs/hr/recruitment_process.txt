@@ -1,0 +1,21 @@
+Recruitment Process
+Purpose:
+To define the process for sourcing, screening, interviewing, and hiring suitable candidates for open positions.
+
+Scope:
+This SOP applies to HR, hiring managers, and interview panel members.
+
+Procedure:
+1. Hiring manager raises a job requisition with required skills and experience.
+2. HR posts the job and sources candidates through various channels.
+3. HR screens applications and shortlists suitable candidates.
+4. Interviews are conducted by HR and technical panels.
+5. Selected candidate details are reviewed and approved by management.
+6. HR issues the offer letter and completes hiring documentation.
+
+Records:
+- Job Requisition Form
+- Candidate Screening Notes
+- Interview Feedback Forms
+- Offer Letter
+- Recruitment Tracker

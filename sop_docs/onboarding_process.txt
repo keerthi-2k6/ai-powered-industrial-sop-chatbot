@@ -1,0 +1,20 @@
+Employee Onboarding
+Purpose:
+To ensure a structured and smooth onboarding experience for new employees.
+
+Scope:
+Applies to all new hires, including full-time, part-time, interns, and contractors.
+
+Procedure:
+1. HR sends the offer letter and collects required documents.
+2. IT prepares systems, email access, and necessary tools.
+3. HR conducts induction covering company policies and guidelines.
+4. Manager introduces the team and assigns initial responsibilities.
+5. Employee receives onboarding kit and training plan.
+6. HR conducts a 30/60/90-day review to track progress.
+
+Records:
+- Onboarding Checklist
+- Candidate Document Set
+- IT Access Allocation Record
+- Probation Review Report

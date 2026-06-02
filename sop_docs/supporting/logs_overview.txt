@@ -1,0 +1,19 @@
+Logs Overview
+Purpose:
+To outline the process for maintaining activity logs for audit, compliance, and operational tracking.
+
+Scope:
+Applies to IT, Admin, Security, and other teams maintaining logs.
+
+Procedure:
+1. Logs must be created for daily activities, incidents, or system events.
+2. Logs must be time-stamped and stored in secure repositories.
+3. Logs are reviewed weekly or during audits.
+4. Any anomalies found are escalated to the department head.
+5. Logs must be retained as per retention policy.
+
+Records:
+- Activity Logs
+- Access Logs
+- Incident Logs
+- Audit Review Records

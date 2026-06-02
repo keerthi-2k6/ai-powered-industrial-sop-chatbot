@@ -1,0 +1,19 @@
+Salary Disbursement Process
+Purpose:
+To ensure accurate and timely salary disbursement for all employees.
+
+Scope:
+Applies to all full-time, part-time, and contract employees on the payroll.
+
+Procedure:
+1. HR finalizes monthly attendance, leaves, and payroll inputs.
+2. Finance verifies payroll data and prepares salary sheet.
+3. Salary is credited to employee bank accounts on the scheduled date.
+4. Pay slips are generated and shared with employees.
+5. Payroll records are securely stored for audits.
+
+Records:
+- Payroll Input Sheet
+- Verified Salary Register
+- Bank Transfer Statement
+- Salary Slip Copies

@@ -1,0 +1,18 @@
+Confidentiality and NDA Policy
+Purpose:
+To ensure that all confidential, sensitive, and proprietary information is protected from unauthorized disclosure.
+
+Scope:
+This policy applies to all employees, contractors, interns, and third parties handling company information.
+
+Procedure:
+1. Employees must sign the Confidentiality/NDA Agreement during onboarding.
+2. Confidential information must not be shared outside the organization without written approval.
+3. All documents must be stored securely and accessed only by authorized personnel.
+4. Any suspected leak or breach must be immediately reported to HR or management.
+5. HR reviews the situation and initiates required corrective actions.
+
+Records:
+- NDA/Confidentiality Agreement
+- Breach Report (if applicable)
+- Investigation Notes

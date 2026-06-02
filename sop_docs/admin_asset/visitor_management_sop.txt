@@ -1,0 +1,20 @@
+Visitor Management SOP
+Purpose:
+To provide a standardized process for managing visitors entering and exiting company premises to ensure safety, security, and proper documentation.
+
+Scope:
+This procedure applies to all visitors including vendors, clients, candidates, service personnel, and guests.
+
+Procedure:
+1. Visitor arrives at the reception/security desk and provides identification.
+2. Security logs visitor details in the Visitor Register and issues a visitor badge.
+3. Host employee is notified of the visitor’s arrival.
+4. Visitor is escorted or directed to the meeting area as applicable.
+5. After the meeting, the host ensures the visitor returns to the reception/security desk.
+6. Visitor badge is collected and exit time is recorded in the register.
+7. Any suspicious activity or security concern is reported immediately to Admin/Security Head.
+
+Records:
+-Visitor Register Log
+-Visitor Badge Issue/Return Entry
+-Visitor Verification Details

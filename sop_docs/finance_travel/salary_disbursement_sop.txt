@@ -1,0 +1,21 @@
+Salary Disbursement SOP
+Purpose:
+To define the standard procedure for calculating, processing, and disbursing monthly employee salaries accurately and on time.
+
+Scope:
+This procedure applies to the finance and HR departments responsible for payroll management.
+
+Procedure:
+1. HR prepares the monthly attendance, leave summary, and employee status updates.
+2. Finance calculates salaries based on earnings, deductions, incentives, and statutory components.
+3. Payroll data is reviewed and approved by the authorized approver.
+4. Salary is disbursed through bank transfer or payroll system on the scheduled date.
+5. Payslips are generated and shared with employees.
+6. Finance updates payroll records and stores all salary-related documents for audit.
+
+Records:
+- Attendance and Leave Summary
+- Payroll Calculation Sheet
+- Salary Approval Note
+- Salary Disbursement Report
+- Payslip Copies

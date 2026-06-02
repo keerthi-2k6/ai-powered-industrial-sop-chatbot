@@ -1,0 +1,19 @@
+Leave Application Process
+Purpose:
+To streamline the process of requesting, reviewing, and approving employee leave in a consistent and transparent manner.
+
+Scope:
+Applies to all employees requesting annual, sick, casual, or special leaves.
+
+Procedure:
+1. Employee submits leave request via HRMS or Leave Form.
+2. Manager reviews workload and approves/rejects the request.
+3. HR verifies leave balance and updates records.
+4. Employee receives confirmation via email or HRMS.
+5. Any changes to leave dates must be resubmitted for approval.
+
+Records:
+- Leave Application Form
+- Manager Approval Record
+- HR Leave Balance Update Log
+- Leave History Report

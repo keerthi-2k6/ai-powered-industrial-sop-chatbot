@@ -1,0 +1,23 @@
+Purchase Request Process
+Purpose:
+To define the procedure for initiating, reviewing, and approving purchase requests for office supplies, equipment, and services.
+
+Scope:
+This procedure applies to all departments requesting purchases of items or services needed for operations.
+
+Procedure:
+1. Department employee submits a Purchase Request Form with item details, quantity, and justification.
+2. Reporting Manager reviews and approves the request based on necessity and budget.
+3. Admin verifies availability in existing stock or identifies vendors for procurement.
+4. Admin obtains quotations and prepares a comparative statement if required.
+5. Final approval is taken from the authorized approver (Admin Head/Management).
+6. Admin places the order with the selected vendor.
+7. Upon delivery, Admin verifies items received and updates purchase records.
+
+Records:
+-Purchase Request Form
+-Manager Approval Record
+-Vendor Quotation(s)
+-Purchase Order
+-Delivery Receipt
+-Purchase Register Entry

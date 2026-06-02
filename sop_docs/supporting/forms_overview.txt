@@ -1,0 +1,18 @@
+Forms Overview
+Purpose:
+To define the standard forms used across the company for approvals, requests, and documentation.
+
+Scope:
+Applicable to all departments that require employees to submit forms for processes.
+
+Procedure:
+1. Each department maintains a list of forms such as request forms, approval forms, or declaration forms.
+2. Forms must follow a standard naming and formatting convention.
+3. Any form update requires approval from the department head.
+4. Employees submit forms digitally or physically as per the process.
+5. Approved and submitted forms are stored securely.
+
+Records:
+- Master List of Forms
+- Latest Form Templates
+- Approval Records for Form Updates

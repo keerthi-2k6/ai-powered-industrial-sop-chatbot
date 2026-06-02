@@ -1,0 +1,22 @@
+Asset Return Process
+Purpose:
+To ensure timely and accurate return of company assets upon employee exit, replacement, or project completion, while maintaining accountability and minimizing loss or damage.
+
+Scope:
+Applies to all employees returning company-issued laptops, systems, ID cards, access tokens, accessories, or any equipment belonging to the organization.
+
+Procedure:
+1. Employee initiates an asset return request or submits assets during exit formalities.
+2. IT/Admin verifies the returned asset’s condition, cleanliness, and completeness of accessories.
+3. Serial numbers, asset tags, and configuration details are checked against company records.
+4. Any damage, missing items, or abnormal conditions are documented and reported to HR/Reporting Manager.
+5. Employee signs the Asset Return Acknowledgment confirming the return.
+6. IT/Admin updates the Asset Register and marks the asset as “Returned” or “Under Repair.”
+7. Returned assets are either cleaned, repaired, refurbished, or reassigned as per asset policy.
+
+Records:
+- Asset Return Form or Acknowledgment
+- Asset Condition Report
+- Damage/Missing Item Report (if applicable)
+- Updated Asset Register
+- Repair & Refurbishment Logs
